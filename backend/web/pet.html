@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大肥鱼工作室 · ROBAM AIO 智诊</title>
+  <link rel="icon" type="image/png" href="/static/pet/assets/avatar.png">
+  <link rel="stylesheet" href="/static/pet.css?v=13">
+</head>
+<body class="studio-mode">
+  <div class="browser-tip" id="browserTip" hidden>角色动画需在 Chrome 中查看</div>
+
+  <!-- 全屏海蓝 POV 工作室舞台（无旧顶栏、无常驻告警白卡、无快捷按钮行） -->
+  <div class="studio-viewport" id="studioViewport">
+    <div class="studio-stage" id="studioStage">
+      <img class="studio-bg-img" id="studioBgImg" src="/static/pet/studio/room-base.svg" alt="大肥鱼海蓝工作室">
+      <video class="studio-scene-media" id="studioSceneVideo" muted loop playsinline hidden aria-hidden="true"></video>
+      <img class="studio-scene-media" id="studioSceneImg" hidden alt="" aria-hidden="true">
+      <div class="studio-ambient" aria-hidden="true">
+        <span class="ambient-neon"></span>
+        <span class="ambient-desk-glow"></span>
+        <span class="ambient-stars"></span>
+      </div>
+      <!-- 可插拔 ROBAM 拟物小图标热区层（由 studio-props.json 与 props/*.png 驱动） -->
+      <div class="studio-props-layer" id="studioPropsLayer" aria-label="ROBAM 工作室元素"></div>
+    </div>
+    <!-- 蓝白发光泡泡云团转场画布 -->
+    <canvas class="studio-bubble-canvas" id="bubbleCanvas" aria-hidden="true"></canvas>
+  </div>
+
+  <!-- 右上角极淡轻状态微标（替代整个传统顶栏；点击可翻看鱼鱼手账与待办） -->
+  <button class="studio-corner-pill" id="studioCornerPill" type="button" title="翻看大肥鱼手账、待办与状态">
+    <span class="corner-dot" id="cornerDot" aria-hidden="true"></span>
+    <span class="corner-text" id="cornerText">大肥鱼工作室 · 值守中</span>
+  </button>
+
+  <main class="desk studio-desk" aria-label="大肥鱼工作室">
+    <!-- 大肥鱼角色与气泡活动层 -->
+    <div class="pet-layer" id="petLayer">
+      <div class="pet-anchor" id="petAnchor">
+        <div class="pet-rig" id="petRig">
+          <div class="pet-shadow" aria-hidden="true"></div>
+          <div class="pet-stage" id="petStage">
+            <video class="pet-video is-front" id="petVideoA" muted playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>
+            <video class="pet-video" id="petVideoB" muted playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>
+            <button class="pet-hit" id="petHit" type="button" aria-label="和大肥鱼互动"></button>
+          </div>
+          <div class="pet-bubble" id="petBubble" hidden>
+            <span id="petBubbleText"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 唯一底部悬浮透明对话条（一切操作皆对话） -->
+    <div class="studio-composer-dock">
+      <form class="composer studio-composer" id="composer" autocomplete="off">
+        <input class="composer-input" id="chatInput" name="q" type="text"
+               placeholder="直接跟大肥鱼说：看告警、查日志、问小程序或食神问题，或者随便聊两句…" aria-label="和大肥鱼对话">
+        <button class="mic-button" id="micButton" type="button" title="语音输入（浏览器支持时）" aria-label="语音输入">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <rect x="9" y="3.5" width="6" height="11" rx="3"/>
+            <path d="M5.5 11a6.5 6.5 0 0 0 13 0"/>
+            <path d="M12 17.5V21"/>
+          </svg>
+        </button>
+        <button class="send-button" id="sendButton" type="submit" aria-label="发送">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19V5"/>
+            <path d="M6 11l6-6 6 6"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <div class="pet-context-menu" id="petContextMenu" hidden role="menu" aria-label="大肥鱼互动菜单"></div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- 按需滑出的半透明详情便签抽屉（平时完全隐藏，对话触发后打开） -->
+  <div class="overlay" id="overlay" hidden>
+    <div class="overlay-scrim" id="overlayScrim"></div>
+    <aside class="overlay-panel" id="overlayPanel" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+      <header class="overlay-head">
+        <div class="overlay-heading">
+          <div class="overlay-kicker" id="overlayKicker">大肥鱼便签</div>
+          <h2 id="overlayTitle">详情</h2>
+          <p id="overlaySubtitle"></p>
+        </div>
+        <button class="overlay-close" id="overlayClose" type="button" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </header>
+      <div class="overlay-body" id="overlayBody"></div>
+    </aside>
+  </div>
+
+  <aside class="pet-debug" id="petDebugPanel" hidden aria-label="角色动作调试">
+    <div class="pet-debug-head">
+      <strong>角色动作调试</strong>
+      <span class="pet-debug-flag">?pet-debug=1</span>
+    </div>
+    <div class="pet-debug-status">
+      <div><span>当前动作</span><b id="petDebugAction">—</b></div>
+      <div><span>坐标</span><b id="petDebugPos">—</b></div>
+      <div><span>玩耍调度</span><b id="petDebugPaused">运行中</b></div>
+    </div>
+    <div class="pet-debug-actions" id="petDebugActions"></div>
+  </aside>
+
+  <svg class="alpha-filter" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="pet-alpha-fix">
+        <feComponentTransfer>
+          <feFuncA type="linear" slope="1" intercept="-0.0039215686"/>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+
+  <script src="/static/pet-studio.js?v=13"></script>
+  <script src="/static/pet-runtime.js?v=13"></script>
+  <script src="/static/pet-play.js?v=13"></script>
+  <script src="/static/pet.js?v=13"></script>
+</body>
+</html>

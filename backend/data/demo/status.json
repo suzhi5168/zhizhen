@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "demo": false,
+  "interval_min": 10,
+  "rule_interval_min": 60,
+  "last_run_at": "2026-12-03T16:43:52+08:00",
+  "next_run_at": "2026-12-03T16:53:52+08:00",
+  "running": false,
+  "notify_configured": false,
+  "auto_case_enabled": true,
+  "baseline_ready": true,
+  "baseline_signatures": 107,
+  "last_error": ""
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "person-show-day-sync-missing",
+    "name": "积分订单整日未同步",
+    "domain": "订单与分销",
+    "sql": "SELECT days.d FROM (SELECT DATE_SUB(CURDATE(), INTERVAL 2 DAY) AS d UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 3 DAY) UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 4 DAY) UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 5 DAY) UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 6 DAY) UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 7 DAY) UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 8 DAY)) days LEFT JOIN (SELECT DATE(o.order_create_time) AS d, COUNT(*) AS n FROM app_person_show_order o WHERE o.order_create_time >= CURDATE() - INTERVAL 8 DAY AND o.order_create_time < CURDATE() - INTERVAL 1 DAY GROUP BY DATE(o.order_create_time)) s ON s.d = days.d WHERE s.n IS NULL ORDER BY days.d DESC LIMIT 50",
+    "db": "roki_aio_goods",
+    "threshold": 0,
+    "severity": "严重",
+    "interval_min": 1440,
+    "description": "人人秀每天 00:10 同步前一天的积分订单。某个下单日的订单一条都没入库时，说明当天同步失败。失败被当成当天没有订单，之后不会自动补。",
+    "action": "1. 查该日 user、goods 的同步日志。2. 按该日重新拉单并补录。3. 补录后核对当天单数与推送状态。",
+    "source_records": [
+      "排查/2026-12/2026-12-01-人人秀两天订单未同步.md"
+    ],
+    "keywords": [
+      "人人秀",
+      "积分订单",
+      "同步",
+      "漏单"
+    ]
+  },
+  {
+    "id": "person-show-receiver-address-missing",
+    "name": "积分订单缺收货省市区",
+    "domain": "订单与分销",
+    "sql": "SELECT id, order_no, order_state, sales_order_sent, order_create_time FROM app_person_show_order WHERE sales_order_sent = 0 AND order_state = '1' AND order_create_time >= NOW() - INTERVAL 7 DAY AND order_create_time < NOW() - INTERVAL 30 MINUTE AND NULLIF(JSON_UNQUOTE(JSON_EXTRACT(product_info, '$[0].product_source')), '') IS NOT NULL AND (NULLIF(TRIM(JSON_UNQUOTE(JSON_EXTRACT(receiver_info, '$.province'))), '') IS NULL OR NULLIF(TRIM(JSON_UNQUOTE(JSON_EXTRACT(receiver_info, '$.city'))), '') IS NULL OR NULLIF(TRIM(JSON_UNQUOTE(JSON_EXTRACT(receiver_info, '$.district'))), '') IS NULL) ORDER BY order_create_time DESC LIMIT 50",
+    "db": "roki_aio_goods",
+    "threshold": 0,
+    "severity": "严重",
+    "interval_min": 60,
+    "description": "分销接口要求收货省份不为空。省、市、区任一为空时，分销拒收，订单一直推不过去。",
+    "action": "1. 核对人人秀原始地址。2. 补齐省、市、区。3. 补齐后重新推送分销。",
+    "source_records": [
+      "排查/2026-11/2026-11-23-两笔积分订单分销缺收货省市区/记录.md"
+    ],
+    "keywords": [
+      "积分订单",
+      "收货省市区",
+      "分销",
+      "拒收"
+    ]
+  },
+  {
+    "id": "expected-delivery-overdue-not-pushed",
+    "name": "期望发货单过期未推分销",
+    "domain": "订单与分销",
+    "sql": "SELECT id, order_no, goods_order_status, expected_delivery_date, expected_delivery_push_status FROM c_goods_order WHERE deleted = 0 AND goods_order_status = 'WAIT_DELIVERY' AND expected_delivery_push_status = 'WAIT' AND expected_delivery_date < CURDATE() AND expected_delivery_date >= CURDATE() - INTERVAL 30 DAY ORDER BY expected_delivery_date ASC LIMIT 50",
+    "db": "roki_aio_goods",
+    "threshold": 0,
+    "severity": "严重",
+    "interval_min": 120,
+    "description": "延迟发货单在期望发货日前一天 01:00 起自动推分销。期望日已过、推送状态仍是 WAIT 且订单待发货时，定时推送没有生效。",
+    "action": "1. 查 ExpectedDeliverySchedule 的执行日志。2. 在管理端手动触发推送。3. 核对 app_sales_order_request 新记录状态为 1。",
+    "source_records": [
+      "排查/2026-11/2026-11-23-期望发货单未推送分销/记录.md"
+    ],
+    "keywords": [
+      "期望发货",
+      "延迟发货",
+      "分销",
+      "推送"
+    ]
+  },
+  {
+    "id": "sales-push-retry-exhausted",
+    "name": "订单推送分销重试耗尽",
+    "domain": "订单与分销",
+    "sql": "SELECT s.id, s.good_order_id, o.order_no, s.repeat_num, s.created_at FROM app_sales_order_request s JOIN c_goods_order o ON o.id = s.good_order_id WHERE s.status = 0 AND s.repeat_num = 0 AND s.is_deleted = 0 AND s.params IS NOT NULL AND s.created_at >= NOW() - INTERVAL 7 DAY AND s.created_at < NOW() - INTERVAL 30 MINUTE AND o.deleted = 0 AND o.goods_order_status NOT IN ('CANCELED', 'CLOSED', 'DELETED') AND NOT EXISTS (SELECT 1 FROM app_sales_order_request s2 WHERE s2.good_order_id = s.good_order_id AND s2.id > s.id AND s2.status = 1 AND s2.is_deleted = 0) ORDER BY s.created_at DESC LIMIT 50",
+    "db": "roki_aio_goods",
+    "threshold": 0,
+    "severity": "严重",
+    "interval_min": 60,
+    "description": "分销推送失败后最多重试 5 次。重试次数用完仍失败时，系统不再自动补推。",
+    "action": "1. 看 app_sales_order_request.result 的失败原因。2. 修好原因后通过管理端重新推送。3. 核对新记录 status 为 1。",
+    "source_records": [
+      "排查/2026-10/2026-10-27-商城订单分销推送缺城市.md",
+      "排查/2026-11/2026-11-23-期望发货单未推送分销/记录.md"
+    ],
+    "keywords": [
+      "分销",
+      "推送失败",
+      "重试",
+      "app_sales_order_request"
+    ]
+  },
+  {
+    "id": "after-sale-refund-no-record",
+    "name": "售后停在等待退款且无退款记录",
+    "domain": "售后与退款",
+    "sql": "SELECT a.id, a.order_id, a.order_no, a.status, a.order_price, a.refund_price, a.submit_time FROM c_after_sale_apply a JOIN c_goods_order o ON o.id = a.order_id AND o.deleted = 0 WHERE a.deleted = 0 AND a.status = 'WAIT_ADMIN_REFUND' AND a.submit_time >= NOW() - INTERVAL 14 DAY AND a.submit_time < NOW() - INTERVAL 1 HOUR AND o.order_create_time >= NOW() - INTERVAL 90 DAY AND NOT EXISTS (SELECT 1 FROM c_goods_order_refund_request r WHERE r.goods_order_id = a.order_id AND r.deleted = 0) ORDER BY a.submit_time DESC LIMIT 50",
+    "db": "roki_aio_goods",
+    "threshold": 0,
+    "severity": "严重",
+    "interval_min": 120,
+    "description": "售后审核通过后应先发起退款并写退款记录。超过 1 小时仍没有退款记录时，退款多半失败了。失败只打日志，不会通知运营。只查近 90 天下单的订单，历史遗留单不再重复报。",
+    "action": "1. 去商户平台核对这笔钱有没有退。2. 没退的线下退款或重新发起退款。3. 退款前先查记录，避免重复退。",
+    "source_records": [
+      "排查/2026-11/2026-11-06-售后单停在等待退款/记录.md"
+    ],
+    "keywords": [
+      "售后",
+      "退款",
+      "退款失败",
+      "WAIT_ADMIN_REFUND"
+    ]
+  },
+  {
+    "id": "after-sale-refund-success-status-stuck",
+    "name": "退款成功但售后单未推进",
+    "domain": "售后与退款",
+    "sql": "SELECT a.id, a.order_id, a.order_no, a.refund_price, a.submit_time, r.id AS refund_id, r.success_time FROM c_after_sale_apply a JOIN c_goods_order_refund_request r ON r.goods_order_id = a.order_id AND r.deleted = 0 AND r.status = 'SUCCESS' AND r.create_time >= a.submit_time WHERE a.deleted = 0 AND a.status = 'WAIT_ADMIN_REFUND' AND NOT EXISTS (SELECT 1 FROM c_after_sale_apply b WHERE b.order_id = a.order_id AND b.deleted = 0 AND b.id <> a.id AND b.status = 'APPLY_COMPLETE') AND a.submit_time >= NOW() - INTERVAL 7 DAY AND a.submit_time < NOW() - INTERVAL 1 HOUR ORDER BY a.submit_time DESC LIMIT 50",
+    "db": "roki_aio_goods",
+    "threshold": 0,
+    "severity": "严重",
+    "interval_min": 120,
+    "description": "退款记录已经成功时，售后单应推进到已完成。售后单仍停在等待退款时，运营可能重复退款。同一订单已有一张已完成的售后单时不报，那是重复售后单，退款已由已完成的单承接（2026-12-03 值守自动排查发现）。",
+    "action": "1. 核对退款记录与售后单是否同一笔。2. 确认已退款后把售后单状态改为已完成。3. 重复的售后单做逻辑删除。",
+    "source_records": [
+      "排查/2026-11/2026-11-06-售后单停在等待退款/记录.md",
+      "排查/2026-11/2026-11-25-订单379560586701508608重复售后/记录.md"
+    ],
+    "keywords": [
+      "售后",
+      "退款",
+      "状态",
+      "重复退款"
+    ]
+  }
+]

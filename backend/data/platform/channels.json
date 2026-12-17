@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ch-wecom-ops",
+    "name": "运维值班群",
+    "type": "企业微信",
+    "webhook_url": "",
+    "secret": "",
+    "email": "",
+    "enabled": true,
+    "last_test_ok": null,
+    "last_test_at": null,
+    "last_test_msg": ""
+  },
+  {
+    "id": "ch-email-ops",
+    "name": "运维邮件",
+    "type": "邮件",
+    "webhook_url": "",
+    "secret": "",
+    "email": "",
+    "enabled": true,
+    "last_test_ok": null,
+    "last_test_at": null,
+    "last_test_msg": ""
+  },
+  {
+    "id": "ch-webhook-fwd",
+    "name": "告警转发",
+    "type": "Webhook",
+    "webhook_url": "",
+    "secret": "",
+    "email": "",
+    "enabled": false,
+    "last_test_ok": null,
+    "last_test_at": null,
+    "last_test_msg": ""
+  }
+]

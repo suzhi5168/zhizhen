@@ -1,0 +1,35 @@
+# 凭证与本地环境配置（禁止入库）
+config/secrets.yaml
+backend/.env
+
+# 虚拟环境与 Python 缓存
+.venv/
+backend/.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# 运行时数据与仓库镜像
+data/repos/
+data/logs/
+data/cases/
+data/patrol/
+data/backup/
+data/zhizhen.db
+data/zhizhen.db-shm
+data/zhizhen.db-wal
+backend/data/logs/
+backend/data/repos/
+backend/data/tts_cache/
+backend/data/backup/
+backend/data/cases/
+backend/data/patrol/
+backend/data/pet_demo/general_settings.json
+backend/data/zhizhen.db
+backend/data/zhizhen.db-shm
+backend/data/zhizhen.db-wal
+
+# 系统文件
+.DS_Store
+*.log

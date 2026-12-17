@@ -1,0 +1,10 @@
+{
+  "patrol_runs": 13,
+  "incidents_24h": 35,
+  "severe_24h": 3,
+  "auto_cases": 2,
+  "auto_cases_done": 2,
+  "avg_case_seconds": 42.5,
+  "known_hits": 6,
+  "est_saved_hours": 6.0
+}

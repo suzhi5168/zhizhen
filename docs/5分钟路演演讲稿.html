@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智诊 · AI 值守工作台｜5分钟评委路演演讲稿</title>
+<style>
+  :root {
+    --bg: #0b1320;
+    --surface: #121e31;
+    --surface-2: #182740;
+    --border: #243754;
+    --text: #eef4fc;
+    --text-sub: #9cb0cc;
+    --blue: #3b82f6;
+    --blue-bg: rgba(59, 130, 246, 0.14);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245, 158, 11, 0.14);
+    --green: #10b981;
+    --green-bg: rgba(16, 185, 129, 0.14);
+    --red: #ef4444;
+    --red-bg: rgba(239, 68, 68, 0.16);
+    --font-size: 19px;
+  }
+  body.light {
+    --bg: #eef4fb;
+    --surface: #ffffff;
+    --surface-2: #f6f9fe;
+    --border: #d7e2f0;
+    --text: #0f172a;
+    --text-sub: #475569;
+    --blue: #1d63f0;
+    --blue-bg: rgba(29, 99, 240, 0.1);
+    --amber: #b45309;
+    --amber-bg: rgba(245, 158, 11, 0.14);
+    --green: #047857;
+    --green-bg: rgba(16, 185, 129, 0.12);
+    --red: #dc2626;
+    --red-bg: rgba(220, 38, 38, 0.12);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.75;
+    padding-bottom: 80px;
+  }
+
+  /* 顶部悬浮计时与控制条 */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11, 19, 32, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  body.light .topbar {
+    background: rgba(255, 255, 255, 0.95);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-badge {
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .brand-title {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 10px;
+  }
+  .timer-clock {
+    font-variant-numeric: tabular-nums;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    min-width: 82px;
+    text-align: center;
+    color: var(--green);
+  }
+  .timer-clock.warn { color: var(--amber); }
+  .timer-clock.danger { color: var(--red); animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.55; } }
+  .timer-phase {
+    font-size: 12px;
+    color: var(--text-sub);
+    max-width: 170px;
+    line-height: 1.3;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn:hover { border-color: var(--blue); color: var(--blue); }
+  .btn-primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  .btn-primary:hover { opacity: 0.9; color: #fff; }
+
+  /* 顶部进度条 */
+  .progress-wrap {
+    height: 4px;
+    background: var(--surface-2);
+    width: 100%;
+    position: sticky;
+    top: 67px;
+    z-index: 99;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--blue), var(--green));
+    transition: width 0.3s linear;
+  }
+
+  .container {
+    max-width: 1040px;
+    margin: 20px auto;
+    padding: 0 20px;
+  }
+
+  /* 演示前 30 秒检查清单 */
+  .precheck {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--amber);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+  }
+  .precheck-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--amber);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .precheck-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px 16px;
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+  .precheck-item { display: flex; gap: 6px; align-items: flex-start; }
+  .precheck-item strong { color: var(--text); }
+
+  /* 快速导航目录 */
+  .nav-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .nav-pill {
+    text-decoration: none;
+    color: var(--text-sub);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .nav-pill:hover, .nav-pill.active {
+    background: var(--blue-bg);
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  /* 段落卡片 */
+  .section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .section-card.current {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 2px var(--blue-bg);
+  }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .sec-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .sec-num {
+    background: var(--blue);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .sec-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0;
+  }
+  .sec-time {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--amber);
+    background: var(--amber-bg);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 屏幕动作条 */
+  .screen-cue {
+    background: var(--blue-bg);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: var(--text);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .cue-tag {
+    background: var(--blue);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  /* 逐字口播稿 */
+  .speech {
+    font-size: var(--font-size);
+    line-height: 1.85;
+    color: var(--text);
+  }
+  .speech p {
+    margin: 0 0 14px 0;
+  }
+  .speech p:last-child { margin-bottom: 0; }
+  .hl {
+    color: #60a5fa;
+    font-weight: 700;
+  }
+  body.light .hl { color: #1d63f0; }
+  .num {
+    background: var(--green-bg);
+    color: var(--green);
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .warn-hl {
+    background: var(--red-bg);
+    color: var(--red);
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+  .action-inline {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--amber);
+    background: var(--amber-bg);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    padding: 1px 8px;
+    border-radius: 6px;
+    margin: 0 4px;
+    vertical-align: 1px;
+  }
+
+  /* 讲者要点提醒 */
+  .judge-tip {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+  .judge-tip strong { color: var(--green); }
+
+  /* QA 备答区 */
+  .qa-section {
+    margin-top: 28px;
+  }
+  .qa-heading {
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .qa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .qa-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .qa-q {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+  .qa-a {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .footer-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-top: 28px;
+  }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">5 MIN 路演提词</span>
+      <div>
+        <div class="brand-title">智诊 · AI 24 小时值守工作台</div>
+        <div class="brand-sub">线上共享屏幕实战版｜约 1,100 字（语速 230 字/分 ≈ 4分45秒）</div>
+      </div>
+    </div>
+
+    <div class="timer-box">
+      <div class="timer-clock" id="clock">05:00</div>
+      <div class="timer-phase" id="phaseText">未开始 · 按空格键开讲</div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" id="toggleBtn" onclick="toggleTimer()">开始计时 (Space)</button>
+      <button class="btn" onclick="resetTimer()">重置</button>
+      <button class="btn" onclick="changeFont(-2)">A-</button>
+      <button class="btn" onclick="changeFont(2)">A+</button>
+      <button class="btn" onclick="toggleTheme()">明/暗切换</button>
+    </div>
+  </header>
+
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <main class="container">
+
+    <!-- 演示前准备清单 -->
+    <section class="precheck">
+      <div class="precheck-title">
+        <span>开讲前 10 秒核对（勿共享本页，把本页放副屏 / 侧边窗口）</span>
+        <span>演示地址：http://127.0.0.1:5180</span>
+      </div>
+      <div class="precheck-grid">
+        <div class="precheck-item"><span>1.</span><span><strong>首页状态：</strong>打开工作台首页，时间窗默认 <strong>最近 24 小时</strong>，队列默认停在 <strong>待人工介入</strong>。</span></div>
+        <div class="precheck-item"><span>2.</span><span><strong>主打案例：</strong>在「待人工介入」里找带 <strong>紧急 + 高风险</strong> 标签的 <strong>「开票申请服务报系统错误…」</strong>（目前排第 8 条；也可右上角搜 <code>开票申请</code> 直接定位）。</span></div>
+        <div class="precheck-item"><span>3.</span><span><strong>反差案例：</strong>队列第 1 条 <strong>「中软开票申请失败」</strong>（AI 诚实标「证据不足」，证明不编造）。</span></div>
+        <div class="precheck-item"><span>4.</span><span><strong>切页路线：</strong>首页 → 点开票详情 → 点证据回查日志高亮 → 扫一眼规则/通知/设置 → 回首页收尾。</span></div>
+      </div>
+    </section>
+
+    <!-- 段落导航 -->
+    <nav class="nav-pills">
+      <a class="nav-pill active" href="#s1">1. 痛点与定位（0:00–0:45）</a>
+      <a class="nav-pill" href="#s2">2. 工作台三问（0:45–1:45）</a>
+      <a class="nav-pill" href="#s3">3. 36秒真实破案（1:45–3:20）</a>
+      <a class="nav-pill" href="#s4">4. 护栏与闭环（3:20–4:15）</a>
+      <a class="nav-pill" href="#s5">5. 价值收口（4:15–4:50）</a>
+      <a class="nav-pill" href="#qa">评委 QA 备答</a>
+    </nav>
+
+    <!-- 第一段 -->
+    <article class="section-card current" id="s1" data-start="0" data-end="45">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">PART 1</span>
+          <h2 class="sec-title">开场破题：为什么做「智诊」</h2>
+        </div>
+        <span class="sec-time">0:00 – 0:45（45秒）</span>
+      </div>
+
+      <div class="screen-cue">
+        <span class="cue-tag">屏幕停在</span>
+        <span><strong>AI 值守工作台首页</strong>（<code>http://127.0.0.1:5180</code>），让评委一眼看到深蓝侧栏与顶部值守状态条。</span>
+      </div>
+
+      <div class="speech">
+        <p>今天这 5 分钟，直接共享屏幕演示一下<span class="hl">「智诊」AI 24 小时值守工作台</span>。</p>
+        <p>平时开发值班，传统监控只负责把报错发到群里。具体什么原因，还是得人上去翻日志、看代码、查数据库。一个普通异常，来回排查也经常要花 <span class="num">半小时到一小时</span>，遇到半夜或者重复告警刷屏，会花掉很多时间。</p>
+        <p>所以我的想法是，给线上系统配一个 <strong>24 小时在线的 AI 值守助手</strong>。告警进来以后，它先去查日志、看代码、核对数据，把结论和风险整理出来；开发打开页面，直接看<strong>「查出来是什么问题」</strong>和<strong>「哪些需要我接手」</strong>就行。</p>
+      </div>
+
+      <div class="judge-tip"><strong>讲法建议：</strong>语速平和自然，像平时跟团队介绍自己做的新工具一样讲。</div>
+    </article>
+
+    <!-- 第二段 -->
+    <article class="section-card" id="s2" data-start="45" data-end="105">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">PART 2</span>
+          <h2 class="sec-title">工作台首页：3 秒回答值守三问</h2>
+        </div>
+        <span class="sec-time">0:45 – 1:45（60秒）</span>
+      </div>
+
+      <div class="screen-cue">
+        <span class="cue-tag">屏幕操作</span>
+        <span>鼠标从上到下依次轻扫：① 顶部<strong>值守状态条</strong> → ② 4 张 <strong>KPI 指标卡</strong> → ③ 中间<strong>处置队列</strong>（默认停在「待人工介入」）。</span>
+      </div>
+
+      <div class="speech">
+        <p>现在打开的是首页。没有堆太多监控图表，就想能够直接知道三件事：</p>
+        <p><span class="action-inline">指顶部状态条</span> 第一件，<strong>AI 现在有没有在值守，覆盖了哪些范围。</strong>最上面显示当前是<span class="hl">「值守中」</span>，能直接看到最近一次巡检时间，覆盖了老板电器 AIO 的 <span class="num">8 个核心服务</span>，还有积分、发票、售后这 <span class="num">6 条业务对账规则</span>。如果巡检异常或者暂停，这里会实时显示。</p>
+        <p><span class="action-inline">指 4 张 KPI 卡</span> 第二件，<strong>AI 查了多少，速度怎么样。</strong>这四张卡片都是线上真实数据：近 24 小时归并了 <span class="num">84 条</span>告警，AI 已经给出结论 <span class="num">12 起</span>，<strong>出结论中位用时 <span class="num">46 秒</span></strong>（近 7 天是 <span class="num">43 秒</span>），都是按案卷真实起止时间算的。</p>
+        <p><span class="action-inline">指处置队列</span> 第三件，<strong>现在哪些事件需要马上接手。</strong>下面这个队列，默认把<span class="warn-hl">「待人工介入」</span>的 <span class="num">11 条</span>排在最前面。这里有两条规则：一是<strong>同一个告警只自动排查一次</strong>，后面再重复触发，只累加重复次数、沿用原结论，不重复消耗大模型资源；二是同一条告警如果<strong>高频反复触发</strong>，系统会自动升级，比如从「严重」升到<span class="warn-hl">「紧急」</span>，避免长期问题被漏掉。</p>
+      </div>
+
+      <div class="judge-tip"><strong>讲法建议：</strong>重点带出「46 秒中位用时」「同告警只查一次」「高频自动升级」三个实用设计。</div>
+    </article>
+
+    <!-- 第三段：核心演示 -->
+    <article class="section-card" id="s3" data-start="105" data-end="200">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">PART 3 · 核心高潮</span>
+          <h2 class="sec-title">真实案例拆解：36 秒定位「开票系统错误」全链路溯源</h2>
+        </div>
+        <span class="sec-time">1:45 – 3:20（95秒）</span>
+      </div>
+
+      <div class="screen-cue">
+        <span class="cue-tag">屏幕操作</span>
+        <span>
+          ① 在「待人工介入」列表中向下找到<strong>「开票申请服务报系统错误…」</strong>（带<strong>紧急 + 高风险</strong>标签，目前约在第 8 条；或在搜索框输入 <code>开票申请</code>），点击进入详情页；<br>
+          ② 停在主区指<strong>「AI 排查结论」</strong>与<strong>「业务风险评估」</strong>；<br>
+          ③ 向下滚动展开第 1 条日志证据 → 点击<strong>「回查日志（goods）→」</strong>展示自动跳转与<span style="color:#f59e0b;font-weight:700">高亮定位</span>；<br>
+          ④ 浏览器点返回回详情页，展开 1 条代码证据点<strong>「查看代码片段」</strong>，最后指右侧<strong>时间线</strong>和右上角<strong>「深度排查一次」</strong>按钮（只指不点）。
+        </span>
+      </div>
+
+      <div class="speech">
+        <p>直接点开一条<strong>线上真实告警</strong>，看一下完整的排查过程。<span class="action-inline">点开「开票申请服务报系统错误…」</span></p>
+        <p>这条是 <code>goods</code> 服务的开票报错，已经反复出现 <span class="num">50 轮</span>，自动升级成了<span class="warn-hl">「紧急」</span>。这种告警平时不太好查，因为它打出来的 ERROR 日志只是一句固定模板 <em>system error</em>，<strong>没有堆栈，也没有 TraceId</strong>，光看告警本身看不出原因。</p>
+        <p><span class="action-inline">指结论与风险卡</span> 智诊花了 <span class="num">36 秒</span>，查了报错前后的上下文日志，又对照了 Java 代码，定位出真正原因：<strong>不是 goods 服务自身故障，而是上游传入的 <code>livePhoto</code> 活体照片格式，第三方中软代开接口不支持，返回了 <code>sqjg=00</code></strong>。旁边风险区也单独给出了判断：涉及开票链路，评为<span class="warn-hl">「高风险」</span>，建议调第三方之前先做格式校验或转换。</p>
+        <p><strong>怎么确认 AI 的结论是对的？</strong>这里每条证据都可以直接点开复核。</p>
+        <p><span class="action-inline">展开日志证据 → 点「回查日志」</span> 点开日志证据里的「回查日志」，会自动跳到日志检索页，填好 <code>goods</code> 服务、时间段和关键词，并<span class="hl">直接高亮定位到那一条原始日志</span>，不用再去手动翻。</p>
+        <p><span class="action-inline">返回详情 → 展开代码证据点「查看代码片段」</span> 回到详情看代码证据，标明了仓库、文件和行号，点开就能直接预览源码，开发很快能核对逻辑。</p>
+        <p><span class="action-inline">指右侧时间线与右上角按钮</span> 右边时间线按真实时间记了巡检触发、AI 研判、自动排查、通知和人工操作，每一步谁执行的、结果是什么都很清楚。如果想重新深查一次，点右上角<span class="hl">「深度排查一次」</span>，不管以前查没查过，都会再联合线上代码、生产库和日志重查一遍。</p>
+      </div>
+
+      <div class="judge-tip"><strong>讲法建议：</strong>这部分节奏放稳，把「无堆栈模板日志 → 36 秒定位到照片格式问题 + 日志高亮 + 源码预览」演示清楚。</div>
+    </article>
+
+    <!-- 第四段 -->
+    <article class="section-card" id="s4" data-start="200" data-end="255">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">PART 4</span>
+          <h2 class="sec-title">工程护栏与全流程闭环：不编造、管得住</h2>
+        </div>
+        <span class="sec-time">3:20 – 4:15（55秒）</span>
+      </div>
+
+      <div class="screen-cue">
+        <span class="cue-tag">屏幕操作</span>
+        <span>快速依次点左侧菜单：<strong>告警规则</strong>（停留 12 秒指 AI 动作）→ <strong>通知记录</strong>（停留 10 秒指触发来源与触达率）→ <strong>系统设置</strong>（停留 15 秒指监控范围与底部「生效配置核对」）。</span>
+      </div>
+
+      <div class="speech">
+        <p>把 AI 接到线上，比较关键的有三件事：<strong>查不准怎么办、线上数据安不安全、平时怎么管</strong>。</p>
+        <p>第一，<strong>证据不够就直接说明，不强行下结论</strong>。刚才首页排第一的那条告警，缺了一段运行日志，AI 直接标成<span class="hl">「证据不足」</span>，把缺口列出来交给人工；如果缺业务单号这类信息，会进入「等待人工补充」，开发在页面补一句就能接着查。</p>
+        <p>第二，<strong>全链路只读</strong>。查日志、查生产库、看代码全部走只读通道，手机号这类敏感信息会自动脱敏。AI 只给结论和建议，不会改线上任何数据。</p>
+        <p><span class="action-inline">依次切：告警规则 → 通知记录 → 系统设置</span> 第三，<strong>规则、通知和配置全打通</strong>。「告警规则」里会写明触发后什么时候深度排查、什么时候发通知；「通知记录」能查到每条消息的来源、结果和失败原因，点一下直接跳回告警详情；「系统设置」把值守开关、巡检频率、监控服务和通知策略集中在一起，底下可以直接核对后台巡检实际生效的配置。</p>
+      </div>
+
+      <div class="judge-tip"><strong>讲法建议：</strong>这三个页面快速带过即可，重点说明边界清楚、安全可控。</div>
+    </article>
+
+    <!-- 第五段 -->
+    <article class="section-card" id="s5" data-start="255" data-end="290">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">PART 5</span>
+          <h2 class="sec-title">价值总结与收口</h2>
+        </div>
+        <span class="sec-time">4:15 – 4:50（35秒）</span>
+      </div>
+
+      <div class="screen-cue">
+        <span class="cue-tag">屏幕停在</span>
+        <span>点回<strong>「AI 值守工作台」首页</strong>定格，留出 10 秒缓冲结束发言。</span>
+      </div>
+
+      <div class="speech">
+        <p><span class="action-inline">切回首页</span> 最后简单总结一下。「智诊」主要就是把值班里最耗时、最重复的「初步定位」先交给 AI：</p>
+        <p>以前出现异常，人往往要花半小时翻日志、对代码，现在 AI <span class="num">43 秒</span>左右就能把结论、证据和风险整理好，开发直接复核、处理就行；重复告警只自动查一次，高频复发的自动升级提醒，涉及资金和发票的优先标高风险。</p>
+        <p>今天演示的都是直接接在老板电器 AIO 真实生产日志和对账规则上的数据。后续把通知渠道配好、逐步接入更多服务，日常值班就能省下不少时间。</p>
+        <p>演示就到这里，谢谢，欢迎提问。</p>
+      </div>
+    </article>
+
+    <!-- 评委 QA 备答卡 -->
+    <section class="qa-section" id="qa">
+      <h2 class="qa-heading">评委高频 QA 备答卡（自然对话版）</h2>
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-q">Q1：AI 排查准确度怎么保证？如果判断不准怎么办？</div>
+          <div class="qa-a">不是让模型凭经验猜，而是分别去查日志、代码、生产库和历史记录，多方证据能对上才下结论。对不上的直接标「证据不足」交给人工，不强行定论；每条证据都能一键点开看原日志和源码行号，开发十几秒就能复核一遍。</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q">Q2：线上告警很多，一直跑 AI 会不会成本很高？</div>
+          <div class="qa-a">这里做了几层控制：日志进来先按异常签名归并，客户端断连这类常见噪声直接过滤；只有严重或紧急告警才会自动深度排查，并且每轮有限额；最关键的是<strong>同一个告警只自动查一次</strong>，后续重复触发直接复用原结论，不再重复调用大模型。</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q">Q3：连了生产库和代码，线上安全怎么保证？</div>
+          <div class="qa-a">全链路都是严格只读的：查库和查日志走内部只读 <code>ops</code> 通道，没有写权限；读代码限定在指定工作区目录内，越界路径会被拦截；日志和结论输出前也会做敏感信息脱敏。AI 只提供排查结论和建议，改动决策全在开发手里。</div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q">Q4：这和直接把报错发给大模型做个摘要有什么区别？</div>
+          <div class="qa-a">差别比较明显。像刚才「开票系统错误」这条，日志原文只有一句 <em>system error</em>，直接发给大模型只能做字面总结。智诊会自己调工具去查前后上下文日志、定位代码行号、核对库表记录，把分散的线索串成一份有根因、有证据的完整排查结果。</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-hint">
+      快捷键：Space 开始/暂停计时 ｜ R 重置计时 ｜ 建议保持正常对话语速，讲完约 4 分 45 秒
+    </div>
+
+  </main>
+
+<script>
+  const TOTAL_SECONDS = 300; // 5 分钟
+  let remaining = TOTAL_SECONDS;
+  let running = false;
+  let timerId = null;
+  let fontSize = 19;
+
+  const sections = Array.from(document.querySelectorAll('.section-card'));
+  const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+
+  function formatClock(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+
+  function updateUI() {
+    const clock = document.getElementById('clock');
+    const bar = document.getElementById('progressBar');
+    const phase = document.getElementById('phaseText');
+    const elapsed = TOTAL_SECONDS - remaining;
+
+    clock.textContent = formatClock(remaining);
+    clock.classList.remove('warn', 'danger');
+    if (remaining <= 20) clock.classList.add('danger');
+    else if (remaining <= 60) clock.classList.add('warn');
+
+    bar.style.width = Math.min(100, (elapsed / TOTAL_SECONDS) * 100) + '%';
+
+    let activeIdx = 0;
+    sections.forEach((sec, idx) => {
+      const st = Number(sec.dataset.start);
+      const ed = Number(sec.dataset.end);
+      const isCur = elapsed >= st && elapsed < ed;
+      sec.classList.toggle('current', isCur);
+      if (isCur) activeIdx = idx;
+    });
+    if (elapsed >= 290) {
+      sections.forEach(s => s.classList.remove('current'));
+      sections[sections.length - 1].classList.add('current');
+      activeIdx = sections.length - 1;
+    }
+
+    navPills.forEach((p, idx) => {
+      if (idx < sections.length) p.classList.toggle('active', idx === activeIdx);
+    });
+
+    if (!running && elapsed === 0) {
+      phase.textContent = '未开始 · 按空格键开讲';
+    } else if (remaining === 0) {
+      phase.textContent = '时间到！请立即微笑致谢收尾';
+    } else {
+      const titles = ['PART 1 开场痛点', 'PART 2 工作台三问', 'PART 3 36秒破案演示', 'PART 4 护栏与闭环', 'PART 5 价值收口'];
+      phase.textContent = (running ? '进行中 · ' : '已暂停 · ') + (titles[activeIdx] || '收尾');
+    }
+  }
+
+  function toggleTimer() {
+    const btn = document.getElementById('toggleBtn');
+    if (running) {
+      running = false;
+      clearInterval(timerId);
+      btn.textContent = '继续计时 (Space)';
+    } else {
+      if (remaining <= 0) remaining = TOTAL_SECONDS;
+      running = true;
+      btn.textContent = '暂停计时 (Space)';
+      timerId = setInterval(() => {
+        if (remaining > 0) {
+          remaining--;
+          updateUI();
+        } else {
+          running = false;
+          clearInterval(timerId);
+          btn.textContent = '重新开始';
+          updateUI();
+        }
+      }, 1000);
+    }
+    updateUI();
+  }
+
+  function resetTimer() {
+    running = false;
+    clearInterval(timerId);
+    remaining = TOTAL_SECONDS;
+    document.getElementById('toggleBtn').textContent = '开始计时 (Space)';
+    updateUI();
+  }
+
+  function changeFont(delta) {
+    fontSize = Math.max(14, Math.min(28, fontSize + delta));
+    document.documentElement.style.setProperty('--font-size', fontSize + 'px');
+  }
+
+  function toggleTheme() {
+    document.body.classList.toggle('light');
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.code === 'Space') {
+      e.preventDefault();
+      toggleTimer();
+    } else if (e.key === 'r' || e.key === 'R') {
+      resetTimer();
+    }
+  });
+
+  updateUI();
+</script>
+</body>
+</html>

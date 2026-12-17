@@ -1,0 +1,7 @@
+fastapi>=0.110,<0.116
+uvicorn[standard]>=0.29,<0.35
+openai>=1.40,<2
+python-dotenv>=1.0
+PyYAML>=6.0,<7
+PyMySQL>=1.1,<2
+edge-tts>=7.3.1

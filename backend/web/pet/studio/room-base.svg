@@ -1,0 +1,450 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Dreamy Ocean-Blue Cozy Night Room Palette -->
+    <linearGradient id="bgWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c5e91"/>
+      <stop offset="48%" stop-color="#4e74ab"/>
+      <stop offset="100%" stop-color="#3a5988"/>
+    </linearGradient>
+    <linearGradient id="leftWallG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2b4570"/>
+      <stop offset="100%" stop-color="#45699e"/>
+    </linearGradient>
+    <linearGradient id="rightWallG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#43679c"/>
+      <stop offset="100%" stop-color="#28426b"/>
+    </linearGradient>
+    <linearGradient id="ceilG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#253b61"/>
+      <stop offset="100%" stop-color="#3a5b8d"/>
+    </linearGradient>
+    <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60759c"/>
+      <stop offset="42%" stop-color="#53688f"/>
+      <stop offset="100%" stop-color="#3a4c70"/>
+    </linearGradient>
+    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1c3e"/>
+      <stop offset="52%" stop-color="#17386d"/>
+      <stop offset="100%" stop-color="#295999"/>
+    </linearGradient>
+    <linearGradient id="curtainG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d7e8ff" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#eef6ff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#c3defc" stop-opacity="0.62"/>
+    </linearGradient>
+    <linearGradient id="povDeskTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d6e2f2"/>
+      <stop offset="20%" stop-color="#c2d2e8"/>
+      <stop offset="100%" stop-color="#9cb2d1"/>
+    </linearGradient>
+    <linearGradient id="bedSheet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef5ff"/>
+      <stop offset="100%" stop-color="#b9d4f5"/>
+    </linearGradient>
+    <linearGradient id="bedQuilt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3c76bd"/>
+      <stop offset="100%" stop-color="#25518f"/>
+    </linearGradient>
+    <linearGradient id="pcScreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#102544"/>
+      <stop offset="55%" stop-color="#193b6b"/>
+      <stop offset="100%" stop-color="#0d1e38"/>
+    </linearGradient>
+    <linearGradient id="pcGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.5"/>
+    </linearGradient>
+    <radialGradient id="neonHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#60c8ff" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warmLamp" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe7b3" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shelfWarm" cx="50%" cy="10%" r="80%">
+      <stop offset="0%" stop-color="#ffefc7" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#ffefc7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="50%" cy="46%" r="72%">
+      <stop offset="55%" stop-color="#0a162b" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#081224" stop-opacity="0.46"/>
+    </radialGradient>
+    <filter id="glowLg" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowSm" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- ===== 1. ARCHITECTURAL SHELL (1-POINT POV DEPTH) ===== -->
+  <rect x="270" y="68" width="1380" height="580" fill="url(#bgWall)"/>
+  <polygon points="0,0 1920,0 1650,68 270,68" fill="url(#ceilG)"/>
+  <polygon points="0,0 270,68 270,648 0,790" fill="url(#leftWallG)"/>
+  <polygon points="1920,0 1650,68 1650,648 1920,790" fill="url(#rightWallG)"/>
+  <polygon points="0,790 270,648 1650,648 1920,790 1920,1080 0,1080" fill="url(#floorG)"/>
+
+  <!-- Subtle Wood Floor Planks -->
+  <g stroke="rgba(16,32,62,0.22)" stroke-width="2">
+    <line x1="270" y1="648" x2="1650" y2="648"/>
+    <line x1="185" y1="696" x2="1735" y2="696"/>
+    <line x1="90" y1="748" x2="1830" y2="748"/>
+    <line x1="510" y1="648" x2="360" y2="820"/>
+    <line x1="740" y1="648" x2="660" y2="820"/>
+    <line x1="960" y1="648" x2="960" y2="820"/>
+    <line x1="1180" y1="648" x2="1260" y2="820"/>
+    <line x1="1410" y1="648" x2="1560" y2="820"/>
+  </g>
+  <!-- Baseboard Molding -->
+  <rect x="270" y="636" width="1380" height="14" fill="#d9e7f8" opacity="0.45"/>
+
+  <!-- ===== 2. CENTER NIGHT CITY WINDOW + HANGING MOON & STAR PENDANTS ===== -->
+  <g transform="translate(740, 82)">
+    <!-- Window Recess -->
+    <rect x="-12" y="-8" width="444" height="398" rx="8" fill="#1e365c" opacity="0.5"/>
+    <rect x="0" y="0" width="420" height="382" rx="4" fill="url(#nightSky)" stroke="#2b456d" stroke-width="10"/>
+
+    <!-- Twinkling Stars -->
+    <g fill="#e0f2fe">
+      <circle cx="52" cy="46" r="2.2" opacity="0.9"/>
+      <circle cx="118" cy="30" r="1.6" opacity="0.7"/>
+      <circle cx="195" cy="54" r="2.4" opacity="0.95"/>
+      <circle cx="276" cy="36" r="1.8" opacity="0.8"/>
+      <circle cx="348" cy="62" r="2.2" opacity="0.9"/>
+      <circle cx="88" cy="112" r="1.5" opacity="0.6"/>
+      <circle cx="310" cy="118" r="1.8" opacity="0.75"/>
+      <circle cx="242" cy="96" r="1.4" opacity="0.65"/>
+    </g>
+
+    <!-- Distant City Skyline Silhouette -->
+    <g fill="#122b54" opacity="0.85">
+      <rect x="14" y="218" width="52" height="158"/>
+      <rect x="74" y="182" width="48" height="194"/>
+      <rect x="132" y="236" width="60" height="140"/>
+      <rect x="206" y="198" width="56" height="178"/>
+      <rect x="274" y="168" width="52" height="208"/>
+      <rect x="336" y="220" width="68" height="156"/>
+    </g>
+    <!-- Soft Warm City Window Lights -->
+    <g fill="#fef08a" opacity="0.42">
+      <rect x="28" y="242" width="6" height="8"/><rect x="44" y="260" width="6" height="8"/>
+      <rect x="88" y="206" width="6" height="8"/><rect x="104" y="232" width="6" height="8"/>
+      <rect x="220" y="224" width="6" height="8"/><rect x="240" y="250" width="6" height="8"/>
+      <rect x="288" y="194" width="6" height="8"/><rect x="304" y="222" width="6" height="8"/>
+      <rect x="352" y="244" width="6" height="8"/><rect x="374" y="264" width="6" height="8"/>
+    </g>
+
+    <!-- Balcony Railings -->
+    <g stroke="#294c7e" stroke-width="3" opacity="0.7">
+      <line x1="6" y1="336" x2="414" y2="336"/>
+      <line x1="6" y1="362" x2="414" y2="362"/>
+      <line x1="56" y1="336" x2="56" y2="376"/>
+      <line x1="116" y1="336" x2="116" y2="376"/>
+      <line x1="176" y1="336" x2="176" y2="376"/>
+      <line x1="244" y1="336" x2="244" y2="376"/>
+      <line x1="304" y1="336" x2="304" y2="376"/>
+      <line x1="364" y1="336" x2="364" y2="376"/>
+    </g>
+
+    <!-- Center Mullion -->
+    <rect x="204" y="0" width="12" height="382" fill="#253f67"/>
+
+    <!-- Hanging Glass Moon & Star Pendants -->
+    <g>
+      <line x1="94" y1="0" x2="94" y2="110" stroke="#bae6fd" stroke-width="2" opacity="0.8"/>
+      <circle cx="94" cy="126" r="22" fill="rgba(186,230,253,0.22)" stroke="#bae6fd" stroke-width="2"/>
+      <circle cx="94" cy="126" r="8" fill="#fef08a" filter="url(#glowSm)"/>
+      <line x1="94" y1="148" x2="94" y2="174" stroke="#fde68a" stroke-width="1.6"/>
+      <polygon points="94,166 98,176 108,176 100,182 103,192 94,186 85,192 88,182 80,176 90,176" fill="#fde68a" filter="url(#glowSm)"/>
+
+      <line x1="326" y1="0" x2="326" y2="92" stroke="#bae6fd" stroke-width="2" opacity="0.8"/>
+      <circle cx="326" cy="108" r="20" fill="rgba(186,230,253,0.22)" stroke="#bae6fd" stroke-width="2"/>
+      <circle cx="326" cy="108" r="7" fill="#7dd3fc" filter="url(#glowSm)"/>
+      <line x1="326" y1="128" x2="326" y2="152" stroke="#fde68a" stroke-width="1.6"/>
+      <polygon points="326,146 330,155 339,155 332,161 335,170 326,164 317,170 320,161 313,155 322,155" fill="#fde68a" filter="url(#glowSm)"/>
+    </g>
+  </g>
+
+  <!-- Sheer Flowing Curtains & Rod -->
+  <rect x="615" y="74" width="670" height="8" rx="4" fill="#9fb9db"/>
+  <path d="M625,82 L754,82 L746,612 Q695,624 622,612 Z" fill="url(#curtainG)"/>
+  <path d="M1146,82 L1278,82 L1284,612 Q1215,624 1152,612 Z" fill="url(#curtainG)"/>
+
+  <!-- Low White Bookshelf Beneath Window -->
+  <g transform="translate(724, 466)">
+    <rect x="0" y="0" width="452" height="172" rx="6" fill="#dce7f5" stroke="#9ab2d1" stroke-width="3"/>
+    <rect x="16" y="20" width="278" height="62" rx="4" fill="#324c75" opacity="0.45"/>
+    <rect x="16" y="94" width="278" height="62" rx="4" fill="#324c75" opacity="0.45"/>
+    <!-- Books on shelf -->
+    <g opacity="0.85">
+      <rect x="26" y="34" width="16" height="46" rx="2" fill="#93c5fd"/>
+      <rect x="44" y="28" width="14" height="52" rx="2" fill="#e0f2fe"/>
+      <rect x="60" y="38" width="18" height="42" rx="2" fill="#60a5fa"/>
+      <rect x="82" y="32" width="14" height="48" rx="2" fill="#cbd5e1"/>
+      <rect x="100" y="36" width="16" height="44" rx="2" fill="#3b82f6"/>
+      <rect x="128" y="106" width="16" height="48" rx="2" fill="#60a5fa"/>
+      <rect x="148" y="110" width="18" height="44" rx="2" fill="#bfdbfe"/>
+      <rect x="170" y="104" width="14" height="50" rx="2" fill="#93c5fd"/>
+    </g>
+    <!-- Right 2 Drawers -->
+    <rect x="308" y="20" width="128" height="62" rx="5" fill="#e8f1fc" stroke="#a6bddb" stroke-width="2"/>
+    <rect x="358" y="47" width="28" height="6" rx="3" fill="#7c98be"/>
+    <rect x="308" y="94" width="128" height="62" rx="5" fill="#e8f1fc" stroke="#a6bddb" stroke-width="2"/>
+    <rect x="358" y="121" width="28" height="6" rx="3" fill="#7c98be"/>
+    <!-- Cute Plush Whale on Shelf Top -->
+    <g transform="translate(362, -46)">
+      <ellipse cx="42" cy="34" rx="40" ry="28" fill="#88b2e3" stroke="#d8e9ff" stroke-width="2"/>
+      <ellipse cx="42" cy="46" rx="32" ry="12" fill="#e8f2ff"/>
+      <circle cx="24" cy="30" r="3.2" fill="#1e3a5f"/>
+    </g>
+    <!-- Potted Leafy Plant Left of Shelf -->
+    <g transform="translate(-44, 24)">
+      <ellipse cx="20" cy="40" rx="26" ry="34" fill="#3a6b6e" opacity="0.85"/>
+      <ellipse cx="32" cy="24" rx="20" ry="26" fill="#4f8d88" opacity="0.9"/>
+      <path d="M4,84 L36,84 L32,144 L8,144 Z" fill="#cbd9ec" stroke="#8da6c8" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- ===== 3. LEFT ZONE: COZY BLUE BED + NEON WHALE LAMP + NIGHTSTAND ===== -->
+  <!-- Glowing Blue Neon Whale Wall Lamp -->
+  <g transform="translate(86, 206)">
+    <circle cx="52" cy="36" r="110" fill="url(#neonHalo)"/>
+    <path d="M12,48 C10,16 56,6 76,28 C84,36 92,38 102,28 C106,38 98,52 84,54 C60,66 16,66 12,48 Z"
+          fill="none" stroke="#7dd3fc" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glowLg)"/>
+    <path d="M36,14 C34,2 24,0 22,6 M44,12 C46,0 56,0 58,6" fill="none" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round" filter="url(#glowSm)"/>
+    <circle cx="32" cy="38" r="3" fill="#e0f2fe"/>
+  </g>
+
+  <!-- Floating Wall Shelves above Bed -->
+  <g transform="translate(292, 162)">
+    <rect x="0" y="34" width="236" height="10" rx="4" fill="#cdddf0"/>
+    <rect x="0" y="106" width="236" height="10" rx="4" fill="#cdddf0"/>
+    <!-- Glowing Blue Glass Orb on Top Shelf -->
+    <circle cx="122" cy="14" r="34" fill="url(#neonHalo)"/>
+    <circle cx="122" cy="14" r="18" fill="#7dd3fc" opacity="0.82" stroke="#e0f2fe" stroke-width="2" filter="url(#glowSm)"/>
+    <!-- Books on shelves -->
+    <rect x="14" y="64" width="14" height="42" fill="#93c5fd"/>
+    <rect x="30" y="68" width="12" height="38" fill="#e2e8f0"/>
+    <rect x="44" y="60" width="16" height="46" fill="#3b82f6"/>
+    <rect x="64" y="66" width="14" height="40" fill="#bfdbfe"/>
+  </g>
+
+  <!-- Cozy Blue-and-White Bed -->
+  <g transform="translate(18, 366)">
+    <!-- Headboard -->
+    <rect x="218" y="0" width="328" height="118" rx="14" fill="#dce7f5" stroke="#9eb5d4" stroke-width="3"/>
+    <!-- Pillows & Plush Blue Whale Pillow -->
+    <ellipse cx="320" cy="86" rx="74" ry="34" fill="#f1f7ff" stroke="#b6cde8" stroke-width="2"/>
+    <ellipse cx="452" cy="86" rx="74" ry="34" fill="#e3effd" stroke="#a6c1e2" stroke-width="2"/>
+    <path d="M275,92 C295,46 410,44 452,82 C470,96 492,90 502,74 C504,96 488,112 462,110 C404,122 294,116 275,92 Z"
+          fill="#4979b8" stroke="#89b4e8" stroke-width="2.5"/>
+    <!-- Mattress + Blue Quilt -->
+    <polygon points="0,192 222,102 548,102 396,294 0,294" fill="url(#bedSheet)" stroke="#9ab2d1" stroke-width="2.5"/>
+    <polygon points="10,214 196,126 498,126 368,294 10,294" fill="url(#bedQuilt)" opacity="0.92"/>
+    <!-- Folded White Quilt Edge -->
+    <path d="M168,142 Q320,126 482,146 L444,196 Q300,174 128,194 Z" fill="#eaf3ff" opacity="0.94"/>
+    <!-- Bedside Nightstand & Warm Lamp -->
+    <g transform="translate(534, 108)">
+      <circle cx="42" cy="-16" r="88" fill="url(#warmLamp)"/>
+      <!-- Cute Little Warm Lamp -->
+      <ellipse cx="42" cy="-8" rx="26" ry="28" fill="#fff7e6" stroke="#fde68a" stroke-width="2" filter="url(#glowSm)"/>
+      <circle cx="34" cy="-10" r="2.2" fill="#7c5c38"/>
+      <circle cx="50" cy="-10" r="2.2" fill="#7c5c38"/>
+      <rect x="6" y="20" width="96" height="136" rx="6" fill="#dce7f5" stroke="#99b1cf" stroke-width="2.5"/>
+      <rect x="16" y="34" width="76" height="44" rx="4" fill="#edf4fc" stroke="#aac0dc" stroke-width="2"/>
+      <rect x="16" y="88" width="76" height="52" rx="4" fill="#edf4fc" stroke="#aac0dc" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- ===== 4. CENTER FLOOR: PLUSH BLUE WHALE RUG + LOW WHITE COFFEE TABLE ===== -->
+  <g transform="translate(465, 650)">
+    <!-- Large Soft Blue Whale Rug -->
+    <polygon points="110,0 870,0 1005,134 -25,134" fill="#5282be" opacity="0.84" stroke="#8db6e6" stroke-width="3"/>
+    <!-- Subtle Cloud & Whale Pattern on Rug -->
+    <ellipse cx="320" cy="78" rx="145" ry="34" fill="#d9ebff" opacity="0.34"/>
+    <ellipse cx="670" cy="68" rx="165" ry="38" fill="#d9ebff" opacity="0.28"/>
+    <ellipse cx="176" cy="36" rx="58" ry="18" fill="#eef6ff" opacity="0.65"/>
+  </g>
+
+  <!-- Low White Coffee Table (Center Midground) -->
+  <g transform="translate(730, 560)">
+    <ellipse cx="210" cy="116" rx="215" ry="20" fill="#162844" opacity="0.32"/>
+    <!-- Table Legs -->
+    <rect x="34" y="42" width="14" height="68" rx="4" fill="#b4c8e2"/>
+    <rect x="372" y="42" width="14" height="68" rx="4" fill="#b4c8e2"/>
+    <!-- Tabletop -->
+    <polygon points="16,0 404,0 426,38 -6,38" fill="#ebf3fc" stroke="#a6bddb" stroke-width="2.5"/>
+    <rect x="-6" y="38" width="432" height="14" rx="3" fill="#c7d8ee"/>
+    <!-- Notebook & Blue Tissue Box -->
+    <polygon points="48,8 148,8 136,28 36,28" fill="#4f6d96"/>
+    <rect x="228" y="-16" width="84" height="42" rx="8" fill="#7aa6d9" stroke="#d9ebff" stroke-width="2"/>
+    <path d="M262,-16 Q270,-42 284,-24 Q276,-14 262,-16 Z" fill="#ffffff"/>
+  </g>
+
+  <!-- ===== 5. RIGHT ZONE: EMPTY GAMING CHAIR + GLOWING PC DESK (NO CHARACTER ON CHAIR!) ===== -->
+  <!-- Warm Under-Shelf LED Strip above PC Desk -->
+  <g transform="translate(1520, 96)">
+    <ellipse cx="195" cy="94" rx="220" ry="110" fill="url(#shelfWarm)"/>
+    <polygon points="0,34 380,0 380,18 0,50" fill="#d7e4f4"/>
+    <line x1="8" y1="50" x2="370" y2="18" stroke="#fff3c4" stroke-width="5" filter="url(#glowSm)"/>
+    <!-- Pinboard on Right Wall above Monitor -->
+    <polygon points="48,74 344,50 344,218 48,226" fill="#d3dce8" opacity="0.22" stroke="#a5bede" stroke-width="2"/>
+  </g>
+
+  <!-- Right White Computer Workstation Desk -->
+  <g transform="translate(1320, 314)">
+    <!-- Desktop Surface -->
+    <polygon points="0,126 575,160 575,186 0,146" fill="#e5effa" stroke="#a4bcdb" stroke-width="2.5"/>
+    <!-- Desk Legs & Side Storage -->
+    <rect x="16" y="146" width="22" height="196" fill="#b4c8e2"/>
+    <rect x="536" y="180" width="24" height="224" fill="#9fb7d6"/>
+
+    <!-- Glowing Widescreen Monitor (Subtle Abstract Ocean-Blue Telemetry Lines) -->
+    <g transform="translate(178, -28)">
+      <polygon points="0,28 290,-8 290,152 0,168" fill="#182b4a" stroke="#6486b5" stroke-width="4"/>
+      <polygon points="10,36 280,4 280,142 10,158" fill="url(#pcScreen)"/>
+      <!-- Soft Abstract Code / Telemetry Bars (No Readable Text) -->
+      <g opacity="0.45" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round">
+        <line x1="28" y1="58" x2="128" y2="48"/>
+        <line x1="28" y1="74" x2="196" y2="56"/>
+        <line x1="28" y1="90" x2="152" y2="76"/>
+        <line x1="28" y1="106" x2="218" y2="86"/>
+        <line x1="28" y1="122" x2="112" y2="112"/>
+      </g>
+      <path d="M18,136 Q92,102 156,120 T268,94" fill="none" stroke="#38bdf8" stroke-width="3.5" opacity="0.7" filter="url(#glowSm)"/>
+      <!-- Stand -->
+      <polygon points="124,162 162,158 172,188 114,190" fill="#89a4c7"/>
+    </g>
+
+    <!-- Illuminated Blue PC Tower Under Desk -->
+    <g transform="translate(284, 188)">
+      <rect x="0" y="0" width="112" height="198" rx="8" fill="#1d3559" stroke="#6d92c4" stroke-width="3"/>
+      <rect x="12" y="16" width="76" height="164" rx="6" fill="url(#pcGlow)" opacity="0.34"/>
+      <circle cx="50" cy="64" r="24" fill="none" stroke="#7dd3fc" stroke-width="4" filter="url(#glowSm)"/>
+      <circle cx="50" cy="134" r="24" fill="none" stroke="#38bdf8" stroke-width="4" filter="url(#glowSm)"/>
+    </g>
+
+    <!-- Cute Blue Whale Backpack Leaning Right -->
+    <g transform="translate(422, 168)">
+      <rect x="0" y="16" width="116" height="148" rx="34" fill="#3a6ba8" stroke="#85b0e0" stroke-width="3"/>
+      <rect x="16" y="88" width="84" height="58" rx="18" fill="#5489c9"/>
+      <circle cx="38" cy="64" r="4" fill="#0f2342"/>
+      <circle cx="78" cy="64" r="4" fill="#0f2342"/>
+    </g>
+  </g>
+
+  <!-- EMPTY Blue-and-White Ergonomic Gaming Chair (Strictly Vacant When Idle!) -->
+  <g transform="translate(1315, 368)">
+    <!-- Shadow -->
+    <ellipse cx="96" cy="316" rx="82" ry="18" fill="#132440" opacity="0.36"/>
+    <!-- Caster Base -->
+    <line x1="96" y1="240" x2="96" y2="294" stroke="#445c82" stroke-width="10"/>
+    <path d="M36,306 L96,288 L158,306 M60,318 L96,290 L132,318" fill="none" stroke="#3b5278" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="34" cy="312" r="7" fill="#1e293b"/>
+    <circle cx="160" cy="312" r="7" fill="#1e293b"/>
+    <circle cx="60" cy="322" r="7" fill="#1e293b"/>
+    <circle cx="132" cy="322" r="7" fill="#1e293b"/>
+    <!-- Seat Cushion (Empty!) -->
+    <polygon points="36,210 174,216 184,244 26,238" fill="#648ec4" stroke="#c8def7" stroke-width="3"/>
+    <!-- Armrests -->
+    <rect x="44" y="174" width="66" height="14" rx="7" fill="#b4cce8" stroke="#6285b5" stroke-width="2"/>
+    <rect x="58" y="188" width="10" height="34" fill="#466087"/>
+    <!-- Tall Contoured Backrest (Empty!) -->
+    <path d="M18,22 C16,-4 68,-6 80,22 L106,186 C108,210 86,222 52,218 L28,212 C12,208 8,188 10,164 Z"
+          fill="#628dc4" stroke="#d5e7fc" stroke-width="3.5"/>
+    <path d="M32,42 C36,24 62,24 68,44 L86,174 C86,192 68,200 46,196 L36,192 Z"
+          fill="#8cb4e6" opacity="0.65"/>
+    <!-- Cute Neck Pillow on Empty Chair -->
+    <ellipse cx="52" cy="48" rx="24" ry="12" fill="#e8f3ff" stroke="#99bce8" stroke-width="2"/>
+  </g>
+
+  <!-- ===== 6. POV FOREGROUND DESK EDGE (CLEAN — ZERO WINDOWS TASKBAR!) ===== -->
+  <g transform="translate(0, 774)">
+    <!-- Foreground Desk Edge & Surface -->
+    <rect x="0" y="0" width="1920" height="306" fill="url(#povDeskTop)"/>
+    <line x1="0" y1="2" x2="1920" y2="2" stroke="#f0f7ff" stroke-width="4" opacity="0.8"/>
+
+    <!-- Left: White Ceramic Whale Mug + Tiny Blue Whale Figurine -->
+    <g transform="translate(24, -44)">
+      <ellipse cx="76" cy="184" rx="68" ry="16" fill="#2b456d" opacity="0.22"/>
+      <rect x="10" y="20" width="132" height="156" rx="22" fill="#eef5ff" stroke="#9ab4d6" stroke-width="3"/>
+      <ellipse cx="76" cy="24" rx="66" ry="14" fill="#c7d8ee" stroke="#9ab4d6" stroke-width="2.5"/>
+      <ellipse cx="76" cy="26" rx="54" ry="9" fill="#6b5446" opacity="0.65"/>
+      <path d="M142,56 C178,56 178,136 142,136" fill="none" stroke="#dce8f8" stroke-width="18" stroke-linecap="round"/>
+      <path d="M142,56 C178,56 178,136 142,136" fill="none" stroke="#9ab4d6" stroke-width="3"/>
+      <!-- Printed Whale Silhouette on Mug -->
+      <path d="M40,104 C44,82 88,80 104,98 C112,106 118,104 122,94 C122,108 114,118 102,120 C76,128 42,120 40,104 Z" fill="#4679ba"/>
+      <!-- Tiny Cute Whale Figurine Beside Mug -->
+      <g transform="translate(172, 92)">
+        <ellipse cx="52" cy="72" rx="46" ry="12" fill="#2b456d" opacity="0.18"/>
+        <path d="M8,52 C14,18 68,16 86,44 C94,54 106,50 112,38 C112,56 102,68 86,68 C54,76 12,68 8,52 Z"
+              fill="#6a9ad4" stroke="#dbeafe" stroke-width="2.5"/>
+        <circle cx="30" cy="48" r="3.5" fill="#1e3a5f"/>
+      </g>
+    </g>
+
+    <!-- Center: Clean Blue-and-White Mechanical Keyboard (ZERO Taskbar Icons!) -->
+    <g transform="translate(462, 48)">
+      <!-- Soft Desk Shadow -->
+      <polygon points="36,14 960,14 1018,224 -22,224" fill="#1e3558" opacity="0.22"/>
+      <!-- Keyboard Frame -->
+      <polygon points="44,0 952,0 1004,206 -8,206" fill="#d9e5f5" stroke="#8ea9ce" stroke-width="3.5"/>
+      <polygon points="56,12 940,12 982,184 14,184" fill="#2a4369" opacity="0.28"/>
+      <!-- Keycap Rows (Clean Blue & White Palette) -->
+      <g>
+        <!-- Row 1 -->
+        <rect x="68" y="20" width="52" height="24" rx="5" fill="#4f83c4"/>
+        <rect x="128" y="20" width="580" height="24" rx="5" fill="#f1f7ff" opacity="0.92"/>
+        <rect x="716" y="20" width="144" height="24" rx="5" fill="#6396d4"/>
+        <rect x="868" y="20" width="60" height="24" rx="5" fill="#4f83c4"/>
+        <!-- Row 2 -->
+        <rect x="56" y="54" width="76" height="26" rx="5" fill="#6396d4"/>
+        <rect x="140" y="54" width="664" height="26" rx="5" fill="#f1f7ff" opacity="0.92"/>
+        <rect x="812" y="54" width="128" height="26" rx="5" fill="#5286c7"/>
+        <!-- Row 3 -->
+        <rect x="44" y="90" width="96" height="26" rx="5" fill="#5286c7"/>
+        <rect x="148" y="90" width="644" height="26" rx="5" fill="#eef5ff" opacity="0.9"/>
+        <rect x="800" y="90" width="152" height="26" rx="5" fill="#4679ba"/>
+        <!-- Row 4 -->
+        <rect x="30" y="126" width="120" height="26" rx="5" fill="#4679ba"/>
+        <rect x="158" y="126" width="626" height="26" rx="5" fill="#e6f0fc" opacity="0.9"/>
+        <rect x="792" y="126" width="174" height="26" rx="5" fill="#5286c7"/>
+        <!-- Spacebar Row (Clean, Unobstructed!) -->
+        <rect x="18" y="160" width="188" height="22" rx="5" fill="#5286c7"/>
+        <rect x="216" y="160" width="460" height="22" rx="6" fill="#dceafd"/>
+        <rect x="686" y="160" width="290" height="22" rx="5" fill="#4679ba"/>
+      </g>
+    </g>
+
+    <!-- Right: Wireless Mouse on Soft Blue Mousepad + Blank Tabletop Calendar -->
+    <g transform="translate(1522, 46)">
+      <!-- Mousepad -->
+      <polygon points="0,24 270,24 328,196 -14,196" fill="#89aedb" opacity="0.72" stroke="#c3dbf7" stroke-width="2.5"/>
+      <!-- Sleek White Wireless Mouse -->
+      <ellipse cx="148" cy="112" rx="76" ry="52" fill="#e8f1fc" stroke="#8da7ca" stroke-width="3"/>
+      <path d="M148,62 L148,108" stroke="#9eb7d8" stroke-width="2.5"/>
+      <rect x="142" y="76" width="12" height="20" rx="6" fill="#4e84c7"/>
+    </g>
+    <!-- Small Blank Tabletop Flip Calendar -->
+    <g transform="translate(1720, -104)">
+      <polygon points="16,12 162,24 148,176 2,164" fill="#eef5ff" stroke="#97b1d4" stroke-width="3"/>
+      <polygon points="162,24 188,162 148,176" fill="#c7d8ee" stroke="#97b1d4" stroke-width="2.5"/>
+      <rect x="34" y="34" width="108" height="24" rx="4" fill="#6d9cd4" opacity="0.5"/>
+      <g fill="#93b0d4" opacity="0.55">
+        <rect x="34" y="72" width="108" height="10" rx="3"/>
+        <rect x="32" y="94" width="108" height="10" rx="3"/>
+        <rect x="30" y="116" width="108" height="10" rx="3"/>
+        <rect x="28" y="138" width="76" height="10" rx="3"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Soft Atmospheric Vignette -->
+  <rect x="0" y="0" width="1920" height="1080" fill="url(#vignette)" pointer-events="none"/>
+</svg>

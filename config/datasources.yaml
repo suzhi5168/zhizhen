@@ -1,0 +1,98 @@
+# 智诊数据源配置（不含任何密码或 Token；敏感凭证写在 config/secrets.yaml）
+
+logs:
+  default: prod
+  envs:
+    prod:
+      desc: 生产环境 Kibana
+      url: https://aio-kibana.myroki.com
+      timezone: Asia/Shanghai
+      services:
+        user: roki_ai_aio_user-*
+        article: roki_ai_aio_article-*
+        product: roki_ai_aio_product-*
+        cookbook: roki_ai_aio_cookbook-*
+        ai: roki_ai_aio_ai-*
+        service: roki_ai_aio_service-*
+        goods: roki_ai_aio_goods-*
+        gateway: roki_ai_aio_gateway-*
+      fields:
+        timestamp: "@timestamp"
+        time: time
+        message: message
+        stack_trace: stack_trace
+        trace_id: traceId
+        thread: thread
+        level: level
+        code: code
+        uri: uri
+        host: host.name
+
+repos:
+  mirror_dir: data/repos
+  base_url: http://ai.gitlab.myroki.com/all_in_one
+  sync_timeout_sec: 120
+  concurrency: 4
+  items:
+    user:
+      url: http://ai.gitlab.myroki.com/all_in_one/roki-aio-user.git
+      branch: main
+      desc: 用户与会员服务
+    article:
+      url: http://ai.gitlab.myroki.com/all_in_one/roki-aio-article.git
+      branch: main
+      desc: 内容与社区服务
+    product:
+      url: http://ai.gitlab.myroki.com/all_in_one/roki-aio-product.git
+      branch: main
+      desc: 产品与设备服务
+    cookbook:
+      url: http://ai.gitlab.myroki.com/all_in_one/roki-aio-cookbook.git
+      branch: main
+      desc: 菜谱服务
+    ai:
+      url: http://ai.gitlab.myroki.com/all_in_one/roki-aio-ai.git
+      branch: main
+      desc: AI 服务
+    service:
+      url: http://ai.gitlab.myroki.com/all_in_one/roki-aio-service.git
+      branch: main
+      desc: 售后服务
+    goods:
+      url: http://ai.gitlab.myroki.com/all_in_one/roki_aio_goods.git
+      branch: main
+      desc: 商城与订单服务
+    gateway:
+      url: http://ai.gitlab.myroki.com/all_in_one/roki-aio-gateway.git
+      branch: main
+      desc: 网关服务
+    parent:
+      url: http://ai.gitlab.myroki.com/all_in_one/roki-aio-parent.git
+      branch: main
+      desc: 公共父工程
+    mini:
+      url: http://ai.gitlab.myroki.com/all_in_one/aio-mini-program.git
+      branch: main
+      desc: 微信小程序
+      aliases: ["小程序"]
+    web:
+      url: http://ai.gitlab.myroki.com/all_in_one/roki-aio-management-web.git
+      branch: master
+      desc: 管理后台
+      aliases: ["管理端"]
+
+database:
+  default: prod
+  envs:
+    prod:
+      desc: 生产 MySQL 只读实例
+      host: rm-bp1kbu762vz5sxz1q4o.mysql.rds.aliyuncs.com
+      port: 3306
+      user: roki_aio_product
+      database: roki_aio_user
+      auto_locate_prefix: roki_aio_%
+      allowed_databases: []
+      max_exec_ms: 15000
+      connect_timeout_sec: 10
+      default_limit: 100
+      max_limit: 500

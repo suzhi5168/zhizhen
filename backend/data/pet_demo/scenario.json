@@ -1,0 +1,633 @@
+{
+  "id": "pay-timeout-local-replay-v1",
+  "generated_for": "AIO 智诊 /pet 本地试用",
+  "demo": true,
+  "mode": "local_replay",
+  "clock": {
+    "last_patrol": "14:04",
+    "alert_detected": "14:02",
+    "alert_completed": "14:03"
+  },
+  "status": {
+    "enabled": true,
+    "demo": true,
+    "mode": "local_replay",
+    "interval_min": 10,
+    "rule_interval_min": 60,
+    "last_run_at": "2026-12-11T14:04:12+08:00",
+    "next_run_at": "2026-12-11T14:14:12+08:00",
+    "running": false,
+    "notify_configured": true,
+    "auto_case_enabled": true,
+    "baseline_ready": true,
+    "baseline_signatures": 107,
+    "last_error": "",
+    "last_run_display": "14:04",
+    "source": "local_replay"
+  },
+  "settings": {
+    "env": "local",
+    "env_label": "本地演示",
+    "patrol_enabled": true,
+    "patrol_running": false,
+    "scheduler_active": true,
+    "patrol_interval_min": 10,
+    "patrol_rule_interval_min": 60,
+    "patrol_log_window": "30m",
+    "patrol_auto_case": true,
+    "patrol_max_auto_cases": 2,
+    "monitored_services": ["payment-gateway", "payment", "order", "goods"],
+    "all_services": ["payment-gateway", "payment", "order", "goods", "gateway", "user"],
+    "notify_cooldown_hours": 6,
+    "notify_on_conclusion": true,
+    "notify_rule_hits": true,
+    "realtime_refresh_sec": 30,
+    "model_smart": "local-replay",
+    "llm_ready": false,
+    "demo_mode": true,
+    "source": "local_replay",
+    "runtime_effective": {
+      "scheduler_active": true,
+      "patrol_enabled": true,
+      "patrol_interval_min": 10,
+      "patrol_rule_interval_min": 60,
+      "patrol_log_window": "30m",
+      "effective_services": ["payment-gateway", "payment", "order", "goods"],
+      "sql_rules_enabled": 4,
+      "sql_rules_total": 6,
+      "log_rules_enabled": 3,
+      "log_rules_total": 4,
+      "patrol_auto_case": true,
+      "patrol_max_auto_cases": 2,
+      "auto_investigate_policy": "相同告警全生命周期仅自动排查 1 次",
+      "notify_configured": true,
+      "notify_channels_ready": 1,
+      "notify_cooldown_hours": 6,
+      "notify_on_conclusion": true,
+      "notify_rule_hits": true
+    }
+  },
+  "steps": [
+    {
+      "at_ms": 1800,
+      "type": "alert.detected",
+      "card_state": "running",
+      "card_status": "AI 排查中",
+      "card_time": "14:02",
+      "card_note": "正在核对支付网关日志…",
+      "risk_label": "评估中",
+      "notify_label": "钉钉待发送",
+      "notify_detail": "运维值班群",
+      "animation": "walk",
+      "move_to": 268,
+      "bubble": "支付接口超时，我去查一下。",
+      "chime": "alert"
+    },
+    {
+      "at_ms": 4300,
+      "type": "case.stage",
+      "stage": "evidence",
+      "card_state": "running",
+      "card_status": "AI 排查中",
+      "card_time": "14:02",
+      "card_note": "日志取证完成，正在分析根因…",
+      "risk_label": "评估中",
+      "notify_label": "钉钉待发送",
+      "notify_detail": "运维值班群",
+      "animation": "think",
+      "move_to": 252,
+      "bubble": "正在核对支付网关日志…",
+      "chime": ""
+    },
+    {
+      "at_ms": 8200,
+      "type": "alert.completed",
+      "card_state": "done",
+      "card_status": "AI 排查完成",
+      "card_time": "14:03",
+      "card_note": "支付网关响应超时",
+      "risk_label": "高风险",
+      "notify_label": "钉钉已发送",
+      "notify_detail": "运维值班群",
+      "animation": "celebrate",
+      "move_to": 180,
+      "bubble": "支付告警已经查完。要看看证据吗？",
+      "chime": "done"
+    }
+  ],
+  "alert": {
+    "demo": true,
+    "source": "local_replay",
+    "event": {
+      "id": "inc-pay-timeout-demo",
+      "signature": "pay-gateway-timeout-demo",
+      "kind": "log",
+      "title": "支付接口超时",
+      "display_title": "支付接口超时",
+      "service": "payment-gateway",
+      "level": "紧急",
+      "base_level": "紧急",
+      "raw_severity": "严重",
+      "status": "待处理",
+      "muted": false,
+      "count": 37,
+      "baseline": 0,
+      "alert_rounds": 1,
+      "repeat_count": 0,
+      "first_seen": "2026-12-11T14:01:10+08:00",
+      "last_seen": "2026-12-11T14:03:20+08:00",
+      "time_hms": "14:01:10",
+      "relative_time": "刚刚",
+      "case_id": "c-pay-20261211",
+      "ai_reason": "支付网关连接池耗尽导致响应超时",
+      "sample": "2026-12-11 14:02:18.042 ERROR [payment-gateway] [traceId=pay-7f2c91] HikariPool-1 - Connection is not available, request timed out after 3000ms; active=50, idle=0, waiting=23"
+    },
+    "ai": {
+      "status": "已出结论",
+      "status_key": "done",
+      "completed_time": "12-11 14:03",
+      "conclusion_generated_at": "2026-12-11T14:03:02+08:00",
+      "conclusion_reused": false,
+      "duration_sec": 42.5,
+      "duration_label": "42 秒",
+      "trigger_type": "auto",
+      "tag": "疑似根因",
+      "headline": "支付网关响应超时",
+      "summary": "支付网关连接池被打满，37 笔支付请求在 3 秒连接超时后失败；未发现重复扣款，已通知运维值班群。",
+      "failure_reason": "",
+      "questions": [],
+      "stage_progress": [
+        {"stage": "triage", "title": "分诊", "status": "done", "time": "14:01:18"},
+        {"stage": "evidence", "title": "并行取证", "status": "done", "time": "14:01:31"},
+        {"stage": "rca", "title": "根因分析", "status": "done", "time": "14:02:31"},
+        {"stage": "verify", "title": "假设验证", "status": "done", "time": "14:02:51"},
+        {"stage": "report", "title": "生成报告", "status": "done", "time": "14:03:02"},
+        {"stage": "memory", "title": "知识沉淀", "status": "done", "time": "14:03:03"}
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "h1",
+          "statement": "支付网关连接池耗尽导致连接超时",
+          "confidence": 0.92,
+          "verdict": "confirmed",
+          "verdict_label": "已验证",
+          "note": "日志与监控均显示 active=50、idle=0、waiting=23，连接池上限 50 被打满。"
+        },
+        {
+          "hypothesis_id": "h2",
+          "statement": "支付请求被重复扣款",
+          "confidence": 0.08,
+          "verdict": "rejected",
+          "verdict_label": "已排除",
+          "note": "支付订单表按业务单号核对，无重复 SUCCESS 记录。"
+        }
+      ],
+      "evidences": [
+        {
+          "kind": "fact",
+          "kind_label": "日志取证",
+          "agent": "logs",
+          "time": "14:02:18.042",
+          "title": "payment-gateway 连接池耗尽",
+          "detail": "HikariPool-1 - Connection is not available, request timed out after 3000ms; active=50, idle=0, waiting=23",
+          "source": "payment-gateway / payment-gateway.log",
+          "locatable": true,
+          "log_jump": {
+            "service": "payment-gateway",
+            "from_time": "2026-12-11T14:01:48+08:00",
+            "to_time": "2026-12-11T14:02:48+08:00",
+            "keyword": "pay-7f2c91",
+            "signature": "pay-gateway-timeout-demo",
+            "highlight_time": "2026-12-11T14:02:18+08:00",
+            "highlight_text": "HikariPool-1 - Connection is not available"
+          },
+          "code_ref": null
+        },
+        {
+          "kind": "fact",
+          "kind_label": "日志取证",
+          "agent": "logs",
+          "time": "14:02:16.381",
+          "title": "37 笔支付请求返回 504",
+          "detail": "14:01:10-14:03:20 支付请求 status=504，upstream_response_time=3.002s，命中 37 笔，集中在上游支付网关。",
+          "source": "payment / payment-access.log",
+          "locatable": true,
+          "log_jump": {
+            "service": "payment",
+            "from_time": "2026-12-11T14:01:10+08:00",
+            "to_time": "2026-12-11T14:03:20+08:00",
+            "keyword": "504",
+            "signature": "pay-gateway-timeout-demo",
+            "highlight_time": "2026-12-11T14:02:16+08:00",
+            "highlight_text": "status=504"
+          },
+          "code_ref": null
+        },
+        {
+          "kind": "fact",
+          "kind_label": "代码取证",
+          "agent": "code",
+          "time": "14:01:52.000",
+          "title": "PaymentGatewayClient 连接超时固定 3 秒",
+          "detail": "PaymentGatewayClient 复用全局 RestTemplate，连接超时 3s、读取超时 3s、重试 0 次；大促流量下没有独立连接池。",
+          "source": "roki-aio-java / PaymentGatewayClient.java:88",
+          "locatable": false,
+          "log_jump": null,
+          "code_ref": {
+            "path": "roki-aio-java/order-service/src/main/java/com/robam/order/client/PaymentGatewayClient.java",
+            "line": 88,
+            "start_line": 82,
+            "end_line": 96
+          }
+        },
+        {
+          "kind": "fact",
+          "kind_label": "数据库取证",
+          "agent": "db",
+          "time": "14:02:10.000",
+          "title": "支付订单表无重复扣款",
+          "detail": "近 30 分钟 payment_order 成功 9,821 笔，按业务单号去重后仍为 9,821 笔；未发现同一订单重复 SUCCESS。",
+          "source": "生产只读库 / payment_order",
+          "locatable": false,
+          "log_jump": null,
+          "code_ref": null
+        },
+        {
+          "kind": "fact",
+          "kind_label": "知识库命中",
+          "agent": "knowledge",
+          "time": "14:02:22.000",
+          "title": "同类问题：支付网关连接池打满",
+          "detail": "2026-10-18 同类问题通过“连接池 50 → 80 + 独立 5s 超时”恢复；本次现象与当时一致。",
+          "source": "知识 / 商城与订单.md",
+          "locatable": false,
+          "log_jump": null,
+          "code_ref": null
+        }
+      ],
+      "recommendations": [
+        "先将 payment-gateway 连接池从 50 扩到 80，并给 PaymentGatewayClient 单独设置 5 秒连接超时。",
+        "观察 10 分钟支付成功率；若仍低于 99%，再排查上游网关限流。",
+        "对 37 笔 504 订单做补偿查询，确认没有已扣款未回执的订单。"
+      ],
+      "recommendation": "先将 payment-gateway 连接池从 50 扩到 80，并给 PaymentGatewayClient 单独设置 5 秒连接超时。",
+      "report_markdown": "# 支付接口超时\n\n## 结论\n支付网关连接池被打满，导致 37 笔支付请求在 3 秒连接超时后失败。\n\n## 证据\n- 连接池 active=50、idle=0、waiting=23\n- 支付请求 504 共 37 笔\n- 支付订单表无重复扣款\n\n## 建议\n1. 连接池扩到 80。\n2. PaymentGatewayClient 单独设置 5 秒超时。\n3. 对 37 笔 504 订单做补偿查询。",
+      "case_id": "c-pay-20261211",
+      "case_history": [
+        {
+          "case_id": "c-pay-20261211",
+          "trigger_type": "auto",
+          "trigger_label": "自动排查",
+          "status": "done",
+          "created_at": "2026-12-11T14:01:18+08:00",
+          "active": true
+        }
+      ],
+      "legacy_missing_fields": []
+    },
+    "risk": {
+      "level": "高风险",
+      "level_key": "high",
+      "source_type": "structured",
+      "source_label": "案卷结构化风险评估",
+      "impact_scope": "支付成功率从 99.8% 降到 92.4%，约 37 笔订单受影响；未发现重复扣款。",
+      "basis": [
+        "支付成功率下降 7.4 个百分点，影响仍在持续。",
+        "37 笔支付请求 504，集中在 14:01:10-14:03:20。",
+        "连接池 active=50、idle=0、waiting=23，已完全打满。"
+      ],
+      "pending_confirmations": [
+        "37 笔 504 订单是否已全部补偿查询。",
+        "上游支付网关是否同时存在限流。"
+      ]
+    },
+    "human_intervention": {
+      "needed": true,
+      "reason": "高风险事件仍在待处理，需要确认补偿结果。",
+      "level": "high"
+    },
+    "notification": {
+      "status": "已发送",
+      "status_key": "sent",
+      "channel": "钉钉",
+      "recipient": "运维值班群",
+      "time": "14:03",
+      "sent_at": "2026-12-11T14:03:05+08:00",
+      "trigger_source": "本地演示回放",
+      "error": "",
+      "record_id": "ntf-replay-pay-001",
+      "count": 1
+    },
+    "notifications": [
+      {
+        "id": "ntf-replay-pay-001",
+        "sent_at": "2026-12-11T14:03:05+08:00",
+        "time_hms": "14:03",
+        "alert_title": "支付接口超时",
+        "service": "payment-gateway",
+        "severity": "紧急",
+        "channel_id": "ch-dingtalk-demo",
+        "channel_type": "钉钉",
+        "recipient": "运维值班群",
+        "status": "已发送",
+        "latency_ms": 186,
+        "trigger_time": "14:01:10",
+        "preview_text": "【紧急】支付接口超时\n- 服务：payment-gateway\n- 触发时间：14:01:10\n- 说明：支付网关连接池耗尽，37 笔支付请求超时。",
+        "error": "",
+        "signature": "pay-gateway-timeout-demo",
+        "case_id": "c-pay-20261211",
+        "trigger_source": "本地演示回放"
+      }
+    ],
+    "info": {
+      "service": "payment-gateway",
+      "first_seen": "12-11 14:01:10",
+      "last_seen": "12-11 14:03:20",
+      "trigger_time": "14:01:10",
+      "matched_logs": "37 条 / 30 分钟",
+      "alert_rounds": 1,
+      "repeat_count": 0,
+      "assignee": "未认领",
+      "claimed": false,
+      "rule_id": "",
+      "rule_name": "",
+      "log_keyword": "payment gateway timeout",
+      "log_window_from": "2026-12-11T13:31:10+08:00",
+      "log_window_to": "2026-12-11T14:01:10+08:00"
+    },
+    "timeline": [
+      {
+        "time": "12-11 14:03:05",
+        "actor": "系统自动发送",
+        "actor_type": "auto_notify",
+        "label": "钉钉 · 钉钉（运维值班群）",
+        "result": "已发送 · 186ms · 本地演示回放",
+        "tone": "green"
+      },
+      {
+        "time": "12-11 14:03:02",
+        "actor": "AI 排查",
+        "actor_type": "ai",
+        "label": "AI 完成排查",
+        "result": "42 秒 · 支付网关响应超时",
+        "tone": "blue"
+      },
+      {
+        "time": "12-11 14:02:51",
+        "actor": "AI 研判",
+        "actor_type": "ai",
+        "label": "业务风险评估",
+        "result": "高风险 · 案卷结构化风险评估",
+        "tone": "red"
+      },
+      {
+        "time": "12-11 14:02:31",
+        "actor": "AI 排查",
+        "actor_type": "ai",
+        "label": "根因分析",
+        "result": "支付网关连接池耗尽",
+        "tone": "blue"
+      },
+      {
+        "time": "12-11 14:02:10",
+        "actor": "AI 排查",
+        "actor_type": "ai",
+        "label": "数据库取证",
+        "result": "支付订单表无重复扣款",
+        "tone": "blue"
+      },
+      {
+        "time": "12-11 14:01:52",
+        "actor": "AI 排查",
+        "actor_type": "ai",
+        "label": "代码取证",
+        "result": "PaymentGatewayClient 连接超时固定 3 秒",
+        "tone": "blue"
+      },
+      {
+        "time": "12-11 14:01:31",
+        "actor": "AI 排查",
+        "actor_type": "ai",
+        "label": "日志取证",
+        "result": "连接池耗尽 + 37 笔 504",
+        "tone": "blue"
+      },
+      {
+        "time": "12-11 14:01:18",
+        "actor": "AI 研判",
+        "actor_type": "ai",
+        "label": "AI 初筛研判",
+        "result": "支付链路异常 · 启动自动排查",
+        "tone": "blue"
+      },
+      {
+        "time": "12-11 14:01:10",
+        "actor": "系统巡检",
+        "actor_type": "system",
+        "label": "告警首次触发",
+        "result": "服务 payment-gateway · 级别 紧急",
+        "tone": "dark"
+      }
+    ]
+  },
+  "logs": {
+    "source": "replay",
+    "notice": "本地演示回放，未查询线上日志",
+    "total": 8,
+    "all_total": 42,
+    "page": 1,
+    "page_size": 10,
+    "total_pages": 1,
+    "services": ["payment-gateway", "payment"],
+    "levels": ["ERROR", "WARN", "INFO", "DEBUG"],
+    "distribution": [
+      {"t": "14:00", "count": 2},
+      {"t": "14:01", "count": 6},
+      {"t": "14:02", "count": 8},
+      {"t": "14:03", "count": 3}
+    ],
+    "items": [
+      {
+        "id": "replay-log-001",
+        "signature": "pay-gateway-timeout-demo",
+        "time_hms_ms": "14:02:18.042",
+        "full_time": "2026-12-11T14:02:18.042+08:00",
+        "ts": 1796968938.0,
+        "level": "ERROR",
+        "service": "payment-gateway",
+        "trace_id": "pay-7f2c91",
+        "thread": "http-nio-8080-exec-12",
+        "logger": "com.zaxxer.hikari.pool.HikariPool",
+        "request_path": "/api/payment/gateway/pay",
+        "summary": "HikariPool-1 - Connection is not available, request timed out after 3000ms; active=50, idle=0, waiting=23",
+        "raw_log": "2026-12-11 14:02:18.042 ERROR [payment-gateway] [traceId=pay-7f2c91] [http-nio-8080-exec-12] com.zaxxer.hikari.pool.HikariPool\nHikariPool-1 - Connection is not available, request timed out after 3000ms; active=50, idle=0, waiting=23"
+      },
+      {
+        "id": "replay-log-002",
+        "signature": "pay-gateway-timeout-demo",
+        "time_hms_ms": "14:02:16.381",
+        "full_time": "2026-12-11T14:02:16.381+08:00",
+        "ts": 1796968936.0,
+        "level": "ERROR",
+        "service": "payment",
+        "trace_id": "pay-2b18aa",
+        "thread": "http-nio-8080-exec-7",
+        "logger": "com.robam.payment.web.PaymentController",
+        "request_path": "/api/payment/submit",
+        "summary": "支付请求超时 status=504 upstream_response_time=3.002s orderNo=384997****5904",
+        "raw_log": "2026-12-11 14:02:16.381 ERROR [payment] [traceId=pay-2b18aa] [http-nio-8080-exec-7] com.robam.payment.web.PaymentController\n支付请求超时 status=504 upstream_response_time=3.002s orderNo=384997****5904"
+      },
+      {
+        "id": "replay-log-003",
+        "signature": "pay-gateway-timeout-demo",
+        "time_hms_ms": "14:02:11.877",
+        "full_time": "2026-12-11T14:02:11.877+08:00",
+        "ts": 1796968931.0,
+        "level": "ERROR",
+        "service": "payment-gateway",
+        "trace_id": "pay-91c3de",
+        "thread": "http-nio-8080-exec-19",
+        "logger": "com.robam.payment.gateway.PaymentGatewayClient",
+        "request_path": "/api/payment/gateway/pay",
+        "summary": "connect timed out after 3000ms, retry=0, upstream=pay-gateway",
+        "raw_log": "2026-12-11 14:02:11.877 ERROR [payment-gateway] [traceId=pay-91c3de] [http-nio-8080-exec-19] com.robam.payment.gateway.PaymentGatewayClient\nconnect timed out after 3000ms, retry=0, upstream=pay-gateway"
+      },
+      {
+        "id": "replay-log-004",
+        "signature": "pay-gateway-timeout-demo",
+        "time_hms_ms": "14:01:58.204",
+        "full_time": "2026-12-11T14:01:58.204+08:00",
+        "ts": 1796968918.0,
+        "level": "ERROR",
+        "service": "payment",
+        "trace_id": "pay-4a01f2",
+        "thread": "http-nio-8080-exec-15",
+        "logger": "com.robam.payment.web.PaymentController",
+        "request_path": "/api/payment/submit",
+        "summary": "支付请求超时 status=504 upstream_response_time=3.001s orderNo=385943****3632",
+        "raw_log": "2026-12-11 14:01:58.204 ERROR [payment] [traceId=pay-4a01f2] [http-nio-8080-exec-15] com.robam.payment.web.PaymentController\n支付请求超时 status=504 upstream_response_time=3.001s orderNo=385943****3632"
+      },
+      {
+        "id": "replay-log-005",
+        "signature": "pay-gateway-timeout-demo",
+        "time_hms_ms": "14:01:42.615",
+        "full_time": "2026-12-11T14:01:42.615+08:00",
+        "ts": 1796968902.0,
+        "level": "ERROR",
+        "service": "payment-gateway",
+        "trace_id": "pay-6d8e0c",
+        "thread": "http-nio-8080-exec-3",
+        "logger": "com.zaxxer.hikari.pool.HikariPool",
+        "request_path": "/api/payment/gateway/pay",
+        "summary": "HikariPool-1 - Connection is not available, request timed out after 3000ms; active=50, idle=0, waiting=21",
+        "raw_log": "2026-12-11 14:01:42.615 ERROR [payment-gateway] [traceId=pay-6d8e0c] [http-nio-8080-exec-3] com.zaxxer.hikari.pool.HikariPool\nHikariPool-1 - Connection is not available, request timed out after 3000ms; active=50, idle=0, waiting=21"
+      },
+      {
+        "id": "replay-log-006",
+        "signature": "pay-gateway-timeout-demo",
+        "time_hms_ms": "14:01:20.093",
+        "full_time": "2026-12-11T14:01:20.093+08:00",
+        "ts": 1796968880.0,
+        "level": "ERROR",
+        "service": "payment",
+        "trace_id": "pay-3c77b1",
+        "thread": "http-nio-8080-exec-9",
+        "logger": "com.robam.payment.web.PaymentController",
+        "request_path": "/api/payment/submit",
+        "summary": "支付请求超时 status=504 upstream_response_time=3.003s orderNo=385795****7248",
+        "raw_log": "2026-12-11 14:01:20.093 ERROR [payment] [traceId=pay-3c77b1] [http-nio-8080-exec-9] com.robam.payment.web.PaymentController\n支付请求超时 status=504 upstream_response_time=3.003s orderNo=385795****7248"
+      },
+      {
+        "id": "replay-log-007",
+        "signature": "pay-gateway-timeout-demo",
+        "time_hms_ms": "14:02:08.550",
+        "full_time": "2026-12-11T14:02:08.550+08:00",
+        "ts": 1796968928.0,
+        "level": "WARN",
+        "service": "payment-gateway",
+        "trace_id": "pay-88a1d0",
+        "thread": "metrics-reporter-1",
+        "logger": "com.robam.payment.metrics.PaymentMetrics",
+        "request_path": "/actuator/metrics",
+        "summary": "payment gateway success rate dropped to 92.4% in last 5m",
+        "raw_log": "2026-12-11 14:02:08.550 WARN [payment-gateway] [traceId=pay-88a1d0] [metrics-reporter-1] com.robam.payment.metrics.PaymentMetrics\npayment gateway success rate dropped to 92.4% in last 5m"
+      },
+      {
+        "id": "replay-log-008",
+        "signature": "pay-gateway-timeout-demo",
+        "time_hms_ms": "14:01:15.022",
+        "full_time": "2026-12-11T14:01:15.022+08:00",
+        "ts": 1796968875.0,
+        "level": "WARN",
+        "service": "payment",
+        "trace_id": "pay-11f9e4",
+        "thread": "http-nio-8080-exec-2",
+        "logger": "com.robam.payment.web.PaymentController",
+        "request_path": "/api/payment/submit",
+        "summary": "upstream payment gateway latency 2870ms, threshold 2000ms",
+        "raw_log": "2026-12-11 14:01:15.022 WARN [payment] [traceId=pay-11f9e4] [http-nio-8080-exec-2] com.robam.payment.web.PaymentController\nupstream payment gateway latency 2870ms, threshold 2000ms"
+      }
+    ]
+  },
+  "high_risk_events": [
+    {
+      "signature": "pay-gateway-timeout-demo",
+      "title": "支付接口超时",
+      "service": "payment-gateway",
+      "level": "紧急",
+      "risk": "高风险",
+      "status": "待处理",
+      "time": "14:01",
+      "summary": "支付网关响应超时",
+      "current": true
+    },
+    {
+      "signature": "order-push-delay-demo",
+      "title": "订单推送延迟",
+      "service": "order",
+      "level": "严重",
+      "risk": "中风险",
+      "status": "已恢复",
+      "time": "13:48",
+      "summary": "MQ 消费堆积 1.2 万条",
+      "current": false
+    },
+    {
+      "signature": "goods-stock-sync-demo",
+      "title": "库存同步延迟",
+      "service": "goods",
+      "level": "警告",
+      "risk": "低风险",
+      "status": "已恢复",
+      "time": "13:22",
+      "summary": "同步延迟 3 分钟",
+      "current": false
+    }
+  ],
+  "upstream": {
+    "repo": "https://github.com/PC2005-cloud/dsh-pet",
+    "commit": "403ace1c6c0ccede536a9212ac925288940c5839",
+    "commit_date": "2026-12-11 08:59:49 +0800",
+    "license": "代码 MIT；角色素材 CC BY-NC-SA 4.0",
+    "modules": [
+      "dsh-pet/src/client/pet/animation/media.ts（WebM VP9-alpha 与 .mov 选择）",
+      "dsh-pet/src/client/pet/css.ts（双视频、alpha 修正滤镜、命中区）",
+      "dsh-pet/src/client/pet/card/view.ts（双缓冲 video + 气泡槽）",
+      "dsh-pet/src/client/pet/motion/walk.ts（按视频播放时间平移）",
+      "dsh-pet/src/client/pet/card/animation.ts（动画状态驱动）"
+    ],
+    "assets": [
+      "assets/webm/待机呼吸休闲.webm",
+      "assets/webm/螃蟹走路.webm",
+      "assets/webm/工作状态-思考冒泡.webm",
+      "assets/webm/工作状态-雀跃庆祝.webm",
+      "assets/webm/点击回应-元气挥手.webm",
+      "assets/webm/东张西望.webm"
+    ]
+  },
+  "attribution": {
+    "character": "角色原型「溟月」出自上善无形；鲸鱼娘版本由 ZipZipPipe 设计。",
+    "license": "角色素材遵循 CC BY-NC-SA 4.0，仅用于本次个人本地预览，不用于商业用途。",
+    "license_url": "https://github.com/PC2005-cloud/dsh-pet#许可"
+  }
+}

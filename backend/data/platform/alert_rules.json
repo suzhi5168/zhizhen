@@ -1,0 +1,32 @@
+[
+  {
+    "id": "log-goods-invoice",
+    "kind": "log",
+    "name": "商品开票接口异常",
+    "service": "goods",
+    "log_level": "ERROR",
+    "severity": "严重",
+    "keyword": "开票",
+    "window_min": 5,
+    "threshold": 3,
+    "channel_id": "ch-wecom-ops",
+    "enabled": true,
+    "description": "监控商品服务开票申请失败异常日志",
+    "updated_at": "2026-12-07T14:56:44+08:00"
+  },
+  {
+    "id": "log-gateway-exception",
+    "kind": "log",
+    "name": "网关 5xx 与请求异常波动",
+    "service": "gateway",
+    "log_level": "ERROR",
+    "severity": "警告",
+    "keyword": "UnsupportedOperationException",
+    "window_min": 5,
+    "threshold": 10,
+    "channel_id": "ch-wecom-ops",
+    "enabled": false,
+    "description": "监控网关层未预期异常与 5xx 波动",
+    "updated_at": "2026-12-07T14:56:44+08:00"
+  }
+]
